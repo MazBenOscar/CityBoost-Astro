@@ -57,7 +57,7 @@ const {
 
 const pageTitle = generatePageTitle(title);
 const pageDescription = generateMetaDescription(description);
-const pageImage = image.startsWith('http') ? image : `${SITE.url}${image}`;
+const pageImage = image && image.startsWith('http') ? image : `${SITE.url}${image || SITE.defaultImage}`;
 const canonical = canonicalUrl || generateCanonicalUrl(Astro.url.pathname);
 
 // Generate appropriate schema markup

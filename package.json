@@ -14,7 +14,9 @@
     "astro": "astro",
     "lighthouse": "lhci autorun",
     "test": "echo \"No tests yet\" && exit 0",
-    "db:inspect": "node scripts/database-inspector.js"
+    "db:inspect": "node scripts/database-inspector.js",
+    "test:ai": "node scripts/test-ai-pipeline.js",
+    "debug:env": "node scripts/debug-env.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
