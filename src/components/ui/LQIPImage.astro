@@ -1,0 +1,234 @@
+---
+// LQIP (Low Quality Image Placeholder) Component for CityBoost
+// Provides blur-up loading with skeleton states for improved Core Web Vitals
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  placeholder?: 'blur' | 'empty' | 'data';
+  blurDataURL?: string;
+  sizes?: string;
+  quality?: number;
+  format?: 'webp' | 'avif' | 'jpeg' | 'png' | 'svg';
+  aspectRatio?: string;
+  objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
+  objectPosition?: string;
+}
+
+const {
+  src,
+  alt,
+  width = 800,
+  height = 600,
+  class: className = '',
+  loading = 'lazy',
+  priority = false,
+  placeholder = 'blur',
+  blurDataURL,
+  sizes,
+  quality = 80,
+  format = 'webp',
+  aspectRatio,
+  objectFit = 'cover',
+  objectPosition = 'center'
+} = Astro.props;
+
+// Generate a simple blur placeholder if none provided
+const defaultBlurDataURL = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRjNGNEY2Ii8+CjwvZXZnPgo=';
+
+const placeholderDataURL = blurDataURL || defaultBlurDataURL;
+
+// Generate unique ID for this image instance
+const imageId = `lqip-${Math.random().toString(36).substr(2, 9)}`;
+
+// Calculate aspect ratio if provided
+const aspectRatioStyle = aspectRatio ? `aspect-ratio: ${aspectRatio};` : '';
+
+// Determine if image should be prioritized for loading
+const actualLoading = priority ? 'eager' : loading;
+---
+
+<div class={`lqip-container ${className}`} style={aspectRatioStyle}>
+  {placeholder === 'blur' && (
+    <div 
+      class="lqip-placeholder"
+      data-image-id={imageId}
+      style={`background-image: url(${placeholderDataURL}); ${aspectRatioStyle}`}
+    ></div>
+  )}
+  
+  {placeholder === 'empty' && (
+    <div 
+      class="lqip-skeleton"
+      data-image-id={imageId}
+      style={aspectRatioStyle}
+    >
+      <div class="skeleton-shimmer"></div>
+    </div>
+  )}
+  
+  <Image
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={actualLoading}
+    class="lqip-image"
+    data-image-id={imageId}
+    sizes={sizes}
+    quality={quality}
+    format={format}
+    style={`object-fit: ${objectFit}; object-position: ${objectPosition}; ${aspectRatioStyle}`}
+    onload={`handleImageLoad('${imageId}')`}
+  />
+</div>
+
+<style>
+  .lqip-container {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+  
+  .lqip-placeholder,
+  .lqip-skeleton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 1;
+  }
+  
+  .lqip-placeholder {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(10px);
+    transform: scale(1.1);
+  }
+  
+  .lqip-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, transparent 37%, transparent 63%, #f0f0f0 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .skeleton-shimmer {
+    width: 60%;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  .lqip-image {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .lqip-image.loaded {
+    opacity: 1;
+  }
+  
+  .lqip-placeholder.hidden,
+  .lqip-skeleton.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  /* Accessibility improvements */
+  @media (prefers-reduced-motion: reduce) {
+    .lqip-placeholder,
+    .lqip-skeleton,
+    .lqip-image {
+      transition: none;
+    }
+    
+    .lqip-skeleton {
+      animation: none;
+    }
+  }
+  
+  /* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    .lqip-container {
+      background-color: #374151;
+    }
+    
+    .lqip-skeleton {
+      background: linear-gradient(90deg, #4b5563 25%, transparent 37%, transparent 63%, #4b5563 75%);
+    }
+    
+    .skeleton-shimmer {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+</style>
+
+<script define:vars={{ imageId }}>
+  // Handle image load completion
+  function handleImageLoad(id) {
+    const container = document.querySelector(`[data-image-id="${id}"]`).closest('.lqip-container');
+    const image = container.querySelector('.lqip-image');
+    const placeholder = container.querySelector('.lqip-placeholder, .lqip-skeleton');
+    
+    if (image && placeholder) {
+      // Fade in the actual image
+      image.classList.add('loaded');
+      
+      // Fade out the placeholder after a short delay
+      setTimeout(() => {
+        placeholder.classList.add('hidden');
+      }, 150);
+      
+      // Remove placeholder from DOM after transition
+      setTimeout(() => {
+        if (placeholder.parentNode) {
+          placeholder.remove();
+        }
+      }, 500);
+    }
+  }
+  
+  // Initialize on page load for any already-loaded images
+  document.addEventListener('DOMContentLoaded', () => {
+    const images = document.querySelectorAll('.lqip-image');
+    images.forEach(img => {
+      if (img.complete && img.naturalHeight !== 0) {
+        const id = img.getAttribute('data-image-id');
+        if (id) {
+          handleImageLoad(id);
+        }
+      }
+    });
+  });
+  
+  // Global function for inline onload handlers
+  if (typeof window !== 'undefined') {
+    window.handleImageLoad = handleImageLoad;
+  }
+</script>

@@ -16,7 +16,9 @@
     "test": "echo \"No tests yet\" && exit 0",
     "db:inspect": "node scripts/database-inspector.js",
     "test:ai": "node scripts/test-ai-pipeline.js",
-    "debug:env": "node scripts/debug-env.js"
+    "debug:env": "node scripts/debug-env.js",
+    "seo:audit": "node scripts/seo-audit.js",
+    "seo:validate": "node scripts/seo-audit.js && echo 'SEO validation complete'"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
