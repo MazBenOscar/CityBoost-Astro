@@ -1,0 +1,93 @@
+---
+export interface Props {
+  businessData?: any;
+}
+
+const { businessData } = Astro.props;
+
+const businessName = businessData?.name || 'CityBoost';
+const location = businessData?.primaryLocation || 'Your City';
+const description = businessData?.description || 'We provide exceptional services to help your business grow and succeed.';
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-professional-50 via-white to-professional-100 py-20 lg:py-28">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-5">
+    <svg class="h-full w-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hero-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <rect width="1" height="20" fill="currentColor"/>
+          <rect width="20" height="1" fill="currentColor"/>
+        </pattern>
+      </defs>
+      <rect width="100" height="100" fill="url(#hero-pattern)"/>
+    </svg>
+  </div>
+  
+  <div class="container-custom relative">
+    <div class="mx-auto max-w-4xl text-center">
+      <!-- Main Heading -->
+      <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl animate-fade-in-up">
+        <span class="gradient-text">Professional</span>
+        <br />Local SEO Services
+        <br />in <span class="text-professional-600">{location}</span>
+      </h1>
+      
+      <!-- Description -->
+      <p class="mt-6 text-lg leading-8 text-gray-600 animate-fade-in-up" style="animation-delay: 0.2s;">
+        {description} Our AI-powered approach delivers measurable results 
+        and helps you dominate your local market.
+      </p>
+      
+      <!-- CTA Buttons -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
+        <a 
+          href="/contact" 
+          class="btn btn-primary btn-lg px-8 py-4 text-base"
+        >
+          Get Free Consultation
+          <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a 
+          href="/services" 
+          class="btn btn-outline btn-lg px-8 py-4 text-base"
+        >
+          View Our Services
+        </a>
+      </div>
+      
+      <!-- Trust Indicators -->
+      <div class="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4 animate-fade-in-up" style="animation-delay: 0.6s;">
+        <div class="text-center">
+          <div class="text-2xl font-bold text-professional-600">500+</div>
+          <div class="text-sm text-gray-600">Happy Clients</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold text-professional-600">98%</div>
+          <div class="text-sm text-gray-600">Success Rate</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold text-professional-600">5+</div>
+          <div class="text-sm text-gray-600">Years Experience</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-bold text-professional-600">24/7</div>
+          <div class="text-sm text-gray-600">Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Floating Elements -->
+  <div class="absolute left-4 top-20 h-16 w-16 rounded-full bg-professional-200 opacity-20 animate-bounce-subtle"></div>
+  <div class="absolute right-8 top-40 h-12 w-12 rounded-full bg-professional-300 opacity-30 animate-pulse-slow"></div>
+  <div class="absolute bottom-20 left-1/4 h-8 w-8 rounded-full bg-professional-400 opacity-25 animate-bounce-subtle" style="animation-delay: 1s;"></div>
+</section>
+
+<style>
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+</style>

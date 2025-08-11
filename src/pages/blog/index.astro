@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBlogArticles } from '../../utils/supabase';
+import { formatDate, calculateReadingTime } from '../../utils/config';
+import type { BlogArticle } from '../../utils/types';
+
+// Fetch all published blog articles
+let articles: BlogArticle[] = [];
+let error: string | null = null;
+
+try {
+  articles = await getBlogArticles('published', 50); // Fetch more articles for the index
+} catch (err) {
+  error = err instanceof Error ? err.message : 'Failed to load blog articles';
+  console.error('Blog index page error:', err);
+}
+---
+
+<BaseLayout
+  title="Blog - Latest Articles & Insights"
+  description="Browse our latest blog articles covering local SEO, digital marketing, and business growth strategies. AI-powered content to help your business succeed online."
+  theme="professional-blue"
+>
+  <!-- Blog Index Header -->
+  <section class="bg-gradient-to-br from-blue-50 to-indigo-100 py-12">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          Latest Articles
+        </h1>
+        <p class="text-lg text-gray-600 mb-6">
+          Stay updated with expert insights on local SEO, digital marketing, and business growth strategies.
+        </p>
+        <div class="inline-flex items-center bg-white rounded-lg px-4 py-2 shadow-md">
+          <span class="font-semibold text-blue-600">{articles.length}</span>
+          <span class="text-gray-600 ml-1">Published Articles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {error ? (
+    <!-- Error State -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-8">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-red-800 mb-2">Unable to Load Articles</h2>
+            <p class="text-red-700 mb-4">{error}</p>
+            <p class="text-sm text-red-600">
+              Please check your Supabase configuration and database connection.
+            </p>
+            <button 
+              onclick="window.location.reload()" 
+              class="mt-4 bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors"
+            >
+              Retry Loading
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <!-- Articles List -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        {articles.length === 0 ? (
+          <!-- Empty State -->
+          <div class="text-center py-16">
+            <div class="w-24 h-24 bg-gray-100 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">No Articles Published Yet</h2>
+            <p class="text-gray-600 max-w-md mx-auto">
+              We're working on creating amazing content for you. Check back soon for the latest insights and tips!
+            </p>
+          </div>
+        ) : (
+          <!-- Simple Articles List -->
+          <div class="max-w-4xl mx-auto">
+            <div class="space-y-8">
+              {articles.map((article) => {
+                const readingTime = calculateReadingTime(article.content || '');
+                return (
+                  <article class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                      {article.content_silos?.name && (
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">
+                          {article.content_silos.name}
+                        </span>
+                      )}
+                      <span>{readingTime} min read</span>
+                      <span>•</span>
+                      <span>{formatDate(article.publish_date || article.created_at)}</span>
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-600">
+                      <a href={`/blog/${article.slug}`} class="block">
+                        {article.title}
+                      </a>
+                    </h2>
+                    
+                    {article.excerpt && (
+                      <p class="text-gray-600 mb-4 leading-relaxed">{article.excerpt}</p>
+                    )}
+                    
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                      <span class="text-sm text-gray-500">By {article.author}</span>
+                      <a 
+                        href={`/blog/${article.slug}`}
+                        class="text-blue-600 hover:text-blue-800 font-medium text-sm"
+                      >
+                        Read Article →
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        
+        {/* Load More Button (if needed in the future) */}
+        {articles.length > 0 && articles.length >= 50 && (
+          <div class="text-center mt-12">
+            <button 
+              class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              onclick="/* Future: Load more functionality */"
+            >
+              Load More Articles
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

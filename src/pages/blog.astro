@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getBlogArticles, getContentSilos } from '../utils/supabase';
+import { formatDate, calculateReadingTime } from '../utils/config';
+import type { BlogArticle, ContentSilo } from '../utils/types';
+
+// Fetch blog articles and content silos
+let articles: BlogArticle[] = [];
+let contentSilos: ContentSilo[] = [];
+let error: string | null = null;
+
+try {
+  articles = await getBlogArticles('published', 20);
+  contentSilos = await getContentSilos();
+} catch (err) {
+  error = err instanceof Error ? err.message : 'Failed to load blog content';
+  console.error('Blog page error:', err);
+}
+
+// Group articles by silo for better organization
+const articlesBySilo = articles.reduce((acc, article) => {
+  const siloName = article.content_silos?.name || 'General';
+  if (!acc[siloName]) {
+    acc[siloName] = [];
+  }
+  acc[siloName].push(article);
+  return acc;
+}, {} as Record<string, BlogArticle[]>);
+
+const featuredArticles = articles.slice(0, 3);
+const recentArticles = articles.slice(3, 9);
+--->
+
+<BaseLayout
+  title="Blog - Expert Insights & Local SEO Tips"
+  description="Discover expert insights, local SEO strategies, and digital marketing tips. Stay updated with the latest trends and best practices for growing your business online."
+  theme="professional-blue"
+>
+  <!-- Blog Header -->
+  <section class="bg-gradient-to-br from-blue-50 to-indigo-100 py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          Expert Insights & Local SEO Tips
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+          Stay ahead of the curve with our AI-powered content covering the latest in local SEO,
+          digital marketing strategies, and business growth tactics.
+        </p>
+        
+        <!-- Content Stats -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <div class="bg-white rounded-lg px-4 py-2 shadow-md">
+            <span class="font-semibold text-blue-600">{articles.length}</span>
+            <span class="text-gray-600 ml-1">Articles</span>
+          </div>
+          <div class="bg-white rounded-lg px-4 py-2 shadow-md">
+            <span class="font-semibold text-green-600">{contentSilos.length}</span>
+            <span class="text-gray-600 ml-1">Topics</span>
+          </div>
+          <div class="bg-white rounded-lg px-4 py-2 shadow-md">
+            <span class="font-semibold text-purple-600">AI-Generated</span>
+            <span class="text-gray-600 ml-1">Content</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {error ? (
+    <!-- Error State -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="bg-red-50 border border-red-200 rounded-lg p-8">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-red-800 mb-2">Unable to Load Blog Content</h2>
+            <p class="text-red-700 mb-4">{error}</p>
+            <p class="text-sm text-red-600">
+              This is likely due to Supabase configuration or network connectivity. 
+              Check your environment variables and database connection.
+            </p>
+            <button 
+              onclick="window.location.reload()" 
+              class="mt-4 bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors"
+            >
+              Retry Loading
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <>
+      {/* Featured Articles */}
+      {featuredArticles.length > 0 && (
+        <section class="py-16">
+          <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+              <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Articles</h2>
+              <p class="text-gray-600 max-w-2xl mx-auto">
+                Our most popular and impactful content, powered by advanced AI research and optimization.
+              </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {featuredArticles.map((article) => {
+                const readingTime = calculateReadingTime(article.content || '');
+                return (
+                  <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow group">
+                    {article.featured_image && (
+                      <div class="aspect-video overflow-hidden">
+                        <img 
+                          src={article.featured_image} 
+                          alt={article.title}
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    
+                    <div class="p-6">
+                      <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                        {article.content_silos?.name && (
+                          <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
+                            {article.content_silos.name}
+                          </span>
+                        )}
+                        <span>{readingTime} min read</span>
+                        <span>•</span>
+                        <span>{formatDate(article.created_at)}</span>
+                      </div>
+                      
+                      <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                        <a href={`/blog/${article.slug}`} class="block">
+                          {article.title}
+                        </a>
+                      </h3>
+                      
+                      {article.excerpt && (
+                        <p class="text-gray-600 mb-4 line-clamp-3">{article.excerpt}</p>
+                      )}
+                      
+                      <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">By {article.author}</span>
+                        <a 
+                          href={`/blog/${article.slug}`}
+                          class="text-blue-600 hover:text-blue-800 font-medium text-sm flex items-center gap-1"
+                        >
+                          Read More
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+      
+      {/* Recent Articles by Silo */}
+      {Object.keys(articlesBySilo).length > 0 && (
+        <section class="py-16 bg-gray-50">
+          <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+              <h2 class="text-3xl font-bold text-gray-900 mb-4">Browse by Topic</h2>
+              <p class="text-gray-600 max-w-2xl mx-auto">
+                Explore our content organized by topic areas. Each article is researched, written, and optimized by AI.
+              </p>
+            </div>
+            
+            {Object.entries(articlesBySilo).map(([siloName, siloArticles]) => (
+              <div class="mb-12 last:mb-0">
+                <div class="flex items-center justify-between mb-6">
+                  <h3 class="text-2xl font-bold text-gray-900">{siloName}</h3>
+                  <span class="text-sm text-gray-500">{siloArticles.length} articles</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {siloArticles.slice(0, 6).map((article) => {
+                    const readingTime = calculateReadingTime(article.content || '');
+                    return (
+                      <article class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                          <span>{readingTime} min read</span>
+                          <span>•</span>
+                          <span>{formatDate(article.created_at)}</span>
+                        </div>
+                        
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition-colors">
+                          <a href={`/blog/${article.slug}`}>{article.title}</a>
+                        </h4>
+                        
+                        {article.excerpt && (
+                          <p class="text-gray-600 text-sm mb-3 line-clamp-2">{article.excerpt}</p>
+                        )}
+                        
+                        <div class="flex items-center justify-between text-sm">
+                          <span class="text-gray-500">By {article.author}</span>
+                          <a 
+                            href={`/blog/${article.slug}`}
+                            class="text-blue-600 hover:text-blue-800 font-medium"
+                          >
+                            Read →
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      
+      {/* Empty State */}
+      {articles.length === 0 && (
+        <section class="py-16">
+          <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+              <div class="w-20 h-20 bg-gray-100 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-4">No Articles Yet</h2>
+              <p class="text-gray-600 mb-6">
+                The AI content pipeline is ready to generate high-quality articles. 
+                Start by creating content silos and topics in the admin dashboard.
+              </p>
+              <a 
+                href="/admin" 
+                class="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Start Creating Content
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  )}
+</BaseLayout>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

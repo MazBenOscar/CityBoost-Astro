@@ -1,0 +1,148 @@
+---
+export interface Props {
+  services?: any[];
+}
+
+const { services = [] } = Astro.props;
+
+// Default services if none provided from database
+const defaultServices = [
+  {
+    id: '1',
+    name: 'Local SEO Optimization',
+    slug: 'local-seo',
+    shortDescription: 'Dominate local search results and attract more customers in your area.',
+    features: ['Google My Business optimization', 'Local citation building', 'Review management', 'Local keyword targeting'],
+    priceRange: '$500-2000/month'
+  },
+  {
+    id: '2', 
+    name: 'Website Design & Development',
+    slug: 'web-design',
+    shortDescription: 'Professional, mobile-responsive websites that convert visitors into customers.',
+    features: ['Custom responsive design', 'SEO-friendly structure', 'Fast loading speeds', 'Content management system'],
+    priceRange: '$2000-8000'
+  },
+  {
+    id: '3',
+    name: 'Content Marketing',
+    slug: 'content-marketing', 
+    shortDescription: 'AI-powered content creation that drives traffic and builds authority.',
+    features: ['Blog content creation', 'SEO content optimization', 'Social media content', 'Email marketing campaigns'],
+    priceRange: '$800-3000/month'
+  },
+  {
+    id: '4',
+    name: 'Digital Advertising',
+    slug: 'digital-advertising',
+    shortDescription: 'Targeted ad campaigns that maximize your ROI and drive qualified leads.',
+    features: ['Google Ads management', 'Facebook advertising', 'Landing page optimization', 'Conversion tracking'],
+    priceRange: '$1000-5000/month'
+  }
+];
+
+const displayServices = services.length > 0 ? services : defaultServices;
+---
+
+<section class="section-padding bg-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-2xl text-center mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        Our <span class="gradient-text">Professional Services</span>
+      </h2>
+      <p class="mt-6 text-lg leading-8 text-gray-600">
+        We offer comprehensive digital marketing solutions designed to help your business 
+        grow and succeed in the digital landscape.
+      </p>
+    </div>
+    
+    <!-- Services Grid -->
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+      {displayServices.slice(0, 4).map((service, index) => (
+        <div class="card group hover:shadow-xl transition-all duration-300 animate-fade-in-up" style={`animation-delay: ${index * 0.1}s;`}>
+          <!-- Service Icon -->
+          <div class="mb-6">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-professional-100 text-professional-600 group-hover:bg-professional-600 group-hover:text-white transition-colors duration-300">
+              {index === 0 && (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              )}
+              {index === 1 && (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              )}
+              {index === 2 && (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+              )}
+              {index === 3 && (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              )}
+            </div>
+          </div>
+          
+          <!-- Service Content -->
+          <div class="space-y-4">
+            <h3 class="text-xl font-semibold text-gray-900 group-hover:text-professional-600 transition-colors duration-300">
+              {service.name}
+            </h3>
+            
+            <p class="text-gray-600 leading-relaxed">
+              {service.shortDescription || service.description}
+            </p>
+            
+            <!-- Features List -->
+            {service.features && service.features.length > 0 && (
+              <ul class="space-y-2">
+                {service.features.slice(0, 4).map((feature) => (
+                  <li class="flex items-center text-sm text-gray-600">
+                    <svg class="mr-2 h-4 w-4 text-professional-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+            
+            <!-- Price Range -->
+            {service.priceRange && (
+              <div class="text-sm font-medium text-professional-600">
+                Starting at {service.priceRange}
+              </div>
+            )}
+          </div>
+          
+          <!-- CTA Button -->
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <a 
+              href={`/services/${service.slug}`}
+              class="inline-flex items-center text-professional-600 font-medium hover:text-professional-700 transition-colors duration-300"
+            >
+              Learn More
+              <svg class="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <!-- View All Services CTA -->
+    <div class="mt-12 text-center">
+      <a 
+        href="/services" 
+        class="btn btn-outline btn-lg"
+      >
+        View All Services
+      </a>
+    </div>
+  </div>
+</section>

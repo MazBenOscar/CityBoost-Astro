@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogPipeline from '../components/sections/BlogPipeline.astro';
+
+// Admin access (in production, add proper authentication)
+const isAdmin = true; // For demo purposes
+
+if (!isAdmin) {
+  return Astro.redirect('/contact');
+}
+--->
+
+<BaseLayout
+  title="Admin Dashboard - CityBoost AI Pipeline"
+  description="Manage your AI-powered content generation pipeline. Create silos, plan topics, and generate high-quality blog content."
+  noindex={true}
+  theme="modern-dark"
+>
+  <section class="py-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl font-bold mb-4">AI Content Pipeline Dashboard</h1>
+        <p class="text-slate-300 text-lg">
+          Manage your AI-powered content generation system. Monitor progress, create content silos, and generate high-quality articles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <!-- System Status -->
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">System Status</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-green-800">Database</p>
+                  <p class="text-xs text-green-600">Connected</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-green-800">Edge Functions</p>
+                  <p class="text-xs text-green-600">5 Active</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-yellow-800">API Keys</p>
+                  <p class="text-xs text-yellow-600">Configure External APIs</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-blue-800">AI Pipeline</p>
+                  <p class="text-xs text-blue-600">Ready</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content Pipeline Overview -->
+        <BlogPipeline />
+        
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mt-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Quick Actions</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button 
+              onclick="createSampleSilo()"
+              class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition-colors flex flex-col items-center gap-2"
+            >
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+              <span class="font-medium">Create Content Silo</span>
+              <span class="text-xs text-blue-100">Organize topics by category</span>
+            </button>
+            
+            <button 
+              onclick="planTopics()"
+              class="bg-green-600 text-white p-4 rounded-lg hover:bg-green-700 transition-colors flex flex-col items-center gap-2"
+            >
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3.293 7.707A1 1 0 014 7h12a1 1 0 01.707.293l2 2a1 1 0 010 1.414l-2 2A1 1 0 0116 13H4a1 1 0 01-.707-.293l-2-2a1 1 0 010-1.414l2-2z" clip-rule="evenodd" />
+              </svg>
+              <span class="font-medium">Plan Topics</span>
+              <span class="text-xs text-green-100">Generate topic ideas with AI</span>
+            </button>
+            
+            <button 
+              onclick="generateContent()"
+              class="bg-purple-600 text-white p-4 rounded-lg hover:bg-purple-700 transition-colors flex flex-col items-center gap-2"
+            >
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+              <span class="font-medium">Generate Articles</span>
+              <span class="text-xs text-purple-100">AI-powered content creation</span>
+            </button>
+            
+            <button 
+              onclick="optimizeContent()"
+              class="bg-red-600 text-white p-4 rounded-lg hover:bg-red-700 transition-colors flex flex-col items-center gap-2"
+            >
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+              </svg>
+              <span class="font-medium">Optimize SEO</span>
+              <span class="text-xs text-red-100">Enhance for search engines</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- API Configuration -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mt-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">API Configuration</h2>
+          <div class="space-y-4">
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <h3 class="font-semibold text-yellow-800 mb-2">External API Setup Required</h3>
+              <p class="text-sm text-yellow-700 mb-3">
+                To unlock the full AI content pipeline, configure the following API keys in your environment:
+              </p>
+              <ul class="text-sm text-yellow-700 space-y-1">
+                <li>• <strong>PERPLEXITY_API_KEY</strong> - For AI research and citations</li>
+                <li>• <strong>CLAUDE_API_KEY</strong> - For content generation and optimization</li>
+                <li>• <strong>RUNWARE_API_KEY</strong> - For automated image generation</li>
+                <li>• <strong>DATAFORSEO_LOGIN</strong> & <strong>DATAFORSEO_PASSWORD</strong> - For keyword research</li>
+              </ul>
+              <div class="mt-4">
+                <a 
+                  href="https://github.com/your-repo/cityboost-astro#api-configuration" 
+                  target="_blank" 
+                  class="inline-flex items-center gap-2 text-yellow-700 hover:text-yellow-800 font-medium"
+                >
+                  View Setup Guide
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Demo functions for the admin dashboard
+  async function createSampleSilo() {
+    const loadingToast = showToast('Creating sample content silo...', 'info');
+    
+    try {
+      // This would normally call the Supabase API
+      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
+      
+      hideToast(loadingToast);
+      showToast('Sample content silo created successfully!', 'success');
+      
+      // Refresh the page to show new data
+      setTimeout(() => window.location.reload(), 1000);
+    } catch (error) {
+      hideToast(loadingToast);
+      showToast('Failed to create content silo. Please try again.', 'error');
+    }
+  }
+  
+  async function planTopics() {
+    const loadingToast = showToast('Planning topics with AI...', 'info');
+    
+    try {
+      // This would normally call the blog-planner edge function
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      hideToast(loadingToast);
+      showToast('Topics planned successfully! Check the content pipeline.', 'success');
+      
+      setTimeout(() => window.location.reload(), 1000);
+    } catch (error) {
+      hideToast(loadingToast);
+      showToast('Failed to plan topics. Please check API configuration.', 'error');
+    }
+  }
+  
+  async function generateContent() {
+    const loadingToast = showToast('Generating content with AI...', 'info');
+    
+    try {
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      
+      hideToast(loadingToast);
+      showToast('Content generated successfully!', 'success');
+      
+      setTimeout(() => window.location.reload(), 1000);
+    } catch (error) {
+      hideToast(loadingToast);
+      showToast('Failed to generate content. Please check API configuration.', 'error');
+    }
+  }
+  
+  async function optimizeContent() {
+    const loadingToast = showToast('Optimizing content for SEO...', 'info');
+    
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1800));
+      
+      hideToast(loadingToast);
+      showToast('Content optimized for SEO!', 'success');
+      
+      setTimeout(() => window.location.reload(), 1000);
+    } catch (error) {
+      hideToast(loadingToast);
+      showToast('Failed to optimize content. Please try again.', 'error');
+    }
+  }
+  
+  // Toast notification system
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+    
+    const colors = {
+      success: 'bg-green-500 text-white',
+      error: 'bg-red-500 text-white',
+      info: 'bg-blue-500 text-white',
+      warning: 'bg-yellow-500 text-white'
+    };
+    
+    toast.className += ` ${colors[type]}`;
+    toast.textContent = message;
+    
+    document.body.appendChild(toast);
+    
+    // Animate in
+    setTimeout(() => {
+      toast.classList.remove('translate-x-full');
+    }, 100);
+    
+    return toast;
+  }
+  
+  function hideToast(toast) {
+    toast.classList.add('translate-x-full');
+    setTimeout(() => {
+      if (toast.parentNode) {
+        toast.parentNode.removeChild(toast);
+      }
+    }, 300);
+  }
+</script>

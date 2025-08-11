@@ -1,0 +1,251 @@
+---
+import { THEMES, getThemeColors } from '../utils/config';
+import SEOHead from '../components/seo/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: {
+    title: string;
+    description: string;
+    author: string;
+    publishDate: string;
+    modifiedDate?: string;
+    image?: string;
+    url: string;
+  };
+  service?: {
+    name: string;
+    description: string;
+    provider: string;
+    areaServed?: string;
+    url: string;
+  };
+  business?: {
+    name: string;
+    description: string;
+    phone?: string;
+    email?: string;
+    address?: string;
+    city?: string;
+    state?: string;
+    postalCode?: string;
+    country?: string;
+    latitude?: number;
+    longitude?: number;
+    hours?: string[];
+    priceRange?: string;
+    rating?: number;
+    reviewCount?: number;
+    sameAs?: string[];
+  };
+  noindex?: boolean;
+  canonicalUrl?: string;
+  theme?: keyof typeof THEMES;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  article,
+  service,
+  business,
+  noindex,
+  canonicalUrl,
+  theme = 'professional-blue',
+  class: className
+} = Astro.props;
+
+const themeColors = getThemeColors(theme);
+--->
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <SEOHead
+      title={title}
+      description={description}
+      image={image}
+      article={article}
+      service={service}
+      business={business}
+      noindex={noindex}
+      canonicalUrl={canonicalUrl}
+    />
+    
+    <!-- Theme Colors -->
+    <style define:vars={themeColors}>
+      :root {
+        --color-primary: var(--color-primary);
+        --color-secondary: var(--color-secondary);
+        --color-accent: var(--color-accent);
+        --color-background: var(--color-background);
+        --color-surface: var(--color-surface);
+        --color-text: var(--color-text);
+      }
+      
+      /* Glass morphism effects */
+      .glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+      }
+      
+      .glass-dark {
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+      }
+      
+      /* Custom gradients */
+      .gradient-primary {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      }
+      
+      .gradient-accent {
+        background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+      }
+      
+      /* Animation utilities */
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      
+      .animate-slide-up {
+        animation: slideUp 0.6s ease-out;
+      }
+      
+      .animate-bounce-in {
+        animation: bounceIn 0.8s ease-out;
+      }
+      
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3) translateY(50px);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05) translateY(-10px);
+        }
+        70% {
+          transform: scale(0.9) translateY(5px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      
+      /* Scroll reveal animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.6s ease;
+      }
+      
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: var(--color-background);
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-primary);
+        border-radius: 4px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-secondary);
+      }
+    </style>
+  </head>
+  
+  <body class={`min-h-screen flex flex-col bg-background text-text ${className || ''}`}>
+    <Header />
+    
+    <main class="flex-grow">
+      <slot />
+    </main>
+    
+    <Footer />
+    
+    <!-- Scroll reveal script -->
+    <script>
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all elements with .reveal class
+      document.addEventListener('DOMContentLoaded', () => {
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach(el => observer.observe(el));
+      });
+      
+      // Smooth scroll for anchor links
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
+          e.preventDefault();
+          const targetId = target.getAttribute('href')?.substring(1);
+          const targetElement = document.getElementById(targetId!);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

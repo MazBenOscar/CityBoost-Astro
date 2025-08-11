@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import BlogPreview from '../components/sections/BlogPreview.astro';
+import BlogPipeline from '../components/sections/BlogPipeline.astro';
+import Locations from '../components/sections/Locations.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import CTA from '../components/sections/CTA.astro';
+import { SITE, DEFAULT_BUSINESS, generateLocalBusinessSchema } from '../utils/config';
+
+// Generate business schema for local SEO
+const businessSchema = generateLocalBusinessSchema();
+---
+
+<BaseLayout 
+  title="Professional Local SEO Services"
+  description="Boost your local business visibility with AI-powered SEO strategies. Professional local search optimization to drive more customers to your business."
+  business={{
+    name: DEFAULT_BUSINESS.name,
+    description: DEFAULT_BUSINESS.description,
+    phone: DEFAULT_BUSINESS.phone,
+    email: DEFAULT_BUSINESS.email,
+    address: DEFAULT_BUSINESS.address,
+    city: DEFAULT_BUSINESS.primaryLocation.split(',')[0],
+    state: DEFAULT_BUSINESS.primaryLocation.split(',')[1]?.trim(),
+    country: 'US',
+    hours: Object.entries(DEFAULT_BUSINESS.hours).map(
+      ([day, hours]) => `${day.charAt(0).toUpperCase() + day.slice(1)} ${hours}`
+    ),
+    priceRange: '$$',
+    sameAs: [
+      'https://facebook.com/yourbusiness',
+      'https://twitter.com/yourbusiness',
+      'https://linkedin.com/company/yourbusiness'
+    ]
+  }}
+  theme="professional-blue"
+>
+  <!-- Hero Section -->
+  <Hero />
+  
+  <!-- Services Section -->
+  <Services />
+  
+  <!-- AI Content Pipeline Demo -->
+  <section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          AI-Powered Content Pipeline
+        </h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          See our advanced AI content generation system in action. From research to publication,
+          everything is automated for maximum efficiency and quality.
+        </p>
+      </div>
+      
+      <div class="max-w-6xl mx-auto">
+        <BlogPipeline />
+      </div>
+      
+      <!-- Feature Highlights -->
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Smart Research</h3>
+          <p class="text-sm text-gray-600">AI-powered research using Perplexity API for comprehensive, citation-rich content.</p>
+        </div>
+        
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Expert Writing</h3>
+          <p class="text-sm text-gray-600">Claude AI generates high-quality, SEO-optimized content tailored to your audience.</p>
+        </div>
+        
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Visual Content</h3>
+          <p class="text-sm text-gray-600">Automated image generation with Runware API creates perfect visuals for every post.</p>
+        </div>
+        
+        <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-12 h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">SEO Optimization</h3>
+          <p class="text-sm text-gray-600">DataForSEO integration ensures perfect keyword targeting and competitive analysis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Blog Preview -->
+  <BlogPreview />
+  
+  <!-- Locations -->
+  <Locations />
+  
+  <!-- Testimonials -->
+  <Testimonials />
+  
+  <!-- CTA -->
+  <CTA />
+</BaseLayout>

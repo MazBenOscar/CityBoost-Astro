@@ -1,0 +1,170 @@
+---
+export interface Props {
+  locations?: any[];
+}
+
+const { locations = [] } = Astro.props;
+
+// Default locations if none provided from database
+const defaultLocations = [
+  {
+    id: '1',
+    city: 'New York',
+    state: 'NY',
+    slug: 'new-york',
+    population: 8400000,
+    serviceRadius: 50
+  },
+  {
+    id: '2',
+    city: 'Los Angeles', 
+    state: 'CA',
+    slug: 'los-angeles',
+    population: 4000000,
+    serviceRadius: 75
+  },
+  {
+    id: '3',
+    city: 'Chicago',
+    state: 'IL', 
+    slug: 'chicago',
+    population: 2700000,
+    serviceRadius: 60
+  },
+  {
+    id: '4',
+    city: 'Houston',
+    state: 'TX',
+    slug: 'houston',
+    population: 2300000,
+    serviceRadius: 80
+  },
+  {
+    id: '5',
+    city: 'Phoenix',
+    state: 'AZ',
+    slug: 'phoenix', 
+    population: 1700000,
+    serviceRadius: 70
+  },
+  {
+    id: '6',
+    city: 'Philadelphia',
+    state: 'PA',
+    slug: 'philadelphia',
+    population: 1600000,
+    serviceRadius: 45
+  }
+];
+
+const displayLocations = locations.length > 0 ? locations : defaultLocations;
+---
+
+<section class="section-padding bg-gray-50">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-2xl text-center mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <span class="gradient-text">Service Areas</span> We Cover
+      </h2>
+      <p class="mt-6 text-lg leading-8 text-gray-600">
+        We proudly serve businesses across multiple cities, providing local SEO 
+        and digital marketing services tailored to each market.
+      </p>
+    </div>
+    
+    <!-- Locations Grid -->
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {displayLocations.slice(0, 6).map((location, index) => (
+        <div class="card group cursor-pointer hover:shadow-xl transition-all duration-300 animate-fade-in-up" style={`animation-delay: ${index * 0.1}s;`}>
+          <!-- Location Header -->
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <div class="h-10 w-10 rounded-full bg-gradient-to-br from-professional-500 to-professional-700 flex items-center justify-center text-white font-semibold text-sm">
+                {location.city.charAt(0)}{location.state.charAt(0)}
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 group-hover:text-professional-600 transition-colors duration-300">
+                  {location.city}
+                </h3>
+                <p class="text-sm text-gray-500">{location.state}</p>
+              </div>
+            </div>
+            
+            <!-- Location Pin Icon -->
+            <div class="text-professional-400 group-hover:text-professional-600 transition-colors duration-300">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+          </div>
+          
+          <!-- Location Stats -->
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            {location.population && (
+              <div class="text-center">
+                <div class="text-lg font-semibold text-professional-600">
+                  {(location.population / 1000000).toFixed(1)}M
+                </div>
+                <div class="text-xs text-gray-500">Population</div>
+              </div>
+            )}
+            {location.serviceRadius && (
+              <div class="text-center">
+                <div class="text-lg font-semibold text-professional-600">
+                  {location.serviceRadius}mi
+                </div>
+                <div class="text-xs text-gray-500">Service Radius</div>
+              </div>
+            )}
+          </div>
+          
+          <!-- Services Available -->
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <svg class="mr-2 h-4 w-4 text-professional-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Local SEO Services
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <svg class="mr-2 h-4 w-4 text-professional-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Website Design
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <svg class="mr-2 h-4 w-4 text-professional-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Digital Marketing
+            </div>
+          </div>
+          
+          <!-- CTA -->
+          <div class="pt-4 border-t border-gray-100">
+            <a 
+              href={`/locations/${location.slug}`}
+              class="inline-flex items-center text-professional-600 font-medium hover:text-professional-700 transition-colors duration-300"
+            >
+              View {location.city} Services
+              <svg class="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <!-- View All Locations CTA -->
+    <div class="mt-12 text-center">
+      <a 
+        href="/locations" 
+        class="btn btn-outline btn-lg"
+      >
+        View All Locations
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,150 @@
+---
+export interface Props {
+  posts?: any[];
+}
+
+const { posts = [] } = Astro.props;
+import { formatDate, extractExcerpt, calculateReadingTime } from '@/utils/helpers';
+
+// Default blog posts if none provided from database
+const defaultPosts = [
+  {
+    id: '1',
+    title: 'The Ultimate Guide to Local SEO in 2025',
+    slug: 'ultimate-guide-local-seo-2025',
+    excerpt: 'Discover the latest strategies and techniques to dominate local search results and attract more customers to your business.',
+    featuredImageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center',
+    publishDate: '2025-01-15T10:00:00Z',
+    keywords: ['local SEO', 'search engine optimization', 'Google My Business'],
+    content: 'This is sample content for the blog post. Local SEO continues to evolve...'
+  },
+  {
+    id: '2',
+    title: 'How AI is Transforming Content Marketing',
+    slug: 'ai-transforming-content-marketing',
+    excerpt: 'Learn how artificial intelligence is revolutionizing content creation and how your business can leverage these tools.',
+    featuredImageUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop&crop=center',
+    publishDate: '2025-01-10T14:30:00Z',
+    keywords: ['AI content', 'content marketing', 'artificial intelligence'],
+    content: 'Sample content about AI in content marketing...'
+  },
+  {
+    id: '3',
+    title: '10 Website Design Trends That Convert',
+    slug: 'website-design-trends-convert',
+    excerpt: 'Explore the latest web design trends that not only look great but also drive conversions and improve user experience.',
+    featuredImageUrl: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop&crop=center',
+    publishDate: '2025-01-05T09:15:00Z',
+    keywords: ['web design', 'conversion optimization', 'UX design'],
+    content: 'Sample content about web design trends...'
+  }
+];
+
+const displayPosts = posts.length > 0 ? posts : defaultPosts;
+---
+
+<section class="section-padding bg-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-2xl text-center mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        Latest from Our <span class="gradient-text">Blog</span>
+      </h2>
+      <p class="mt-6 text-lg leading-8 text-gray-600">
+        Stay updated with the latest trends, tips, and insights in digital marketing, 
+        SEO, and business growth strategies.
+      </p>
+    </div>
+    
+    <!-- Blog Grid -->
+    <div class="grid gap-8 lg:grid-cols-3">
+      {displayPosts.slice(0, 3).map((post, index) => (
+        <article class="card group hover:shadow-xl transition-all duration-300 overflow-hidden animate-fade-in-up" style={`animation-delay: ${index * 0.1}s;`}>
+          <!-- Featured Image -->
+          <div class="aspect-video mb-6 overflow-hidden rounded-lg">
+            <img 
+              src={post.featuredImageUrl || `https://images.unsplash.com/photo-${1500000000 + index}?w=600&h=400&fit=crop&crop=center`}
+              alt={post.title}
+              class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+          
+          <!-- Post Content -->
+          <div class="space-y-4">
+            <!-- Meta Information -->
+            <div class="flex items-center space-x-4 text-sm text-gray-500">
+              <time datetime={post.publishDate}>
+                {formatDate(post.publishDate || new Date().toISOString())}
+              </time>
+              <span>•</span>
+              <span>{calculateReadingTime(post.content || post.excerpt || '')} min read</span>
+            </div>
+            
+            <!-- Title -->
+            <h3 class="text-xl font-semibold text-gray-900 group-hover:text-professional-600 transition-colors duration-300 line-clamp-2">
+              <a href={`/blog/${post.slug}`} class="hover:underline">
+                {post.title}
+              </a>
+            </h3>
+            
+            <!-- Excerpt -->
+            <p class="text-gray-600 leading-relaxed line-clamp-3">
+              {post.excerpt || extractExcerpt(post.content || '', 150)}
+            </p>
+            
+            <!-- Keywords/Tags -->
+            {post.keywords && post.keywords.length > 0 && (
+              <div class="flex flex-wrap gap-2">
+                {post.keywords.slice(0, 3).map((keyword) => (
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-professional-100 text-professional-800">
+                    {keyword}
+                  </span>
+                ))}
+              </div>
+            )}
+            
+            <!-- Read More Link -->
+            <div class="pt-4">
+              <a 
+                href={`/blog/${post.slug}`}
+                class="inline-flex items-center text-professional-600 font-medium hover:text-professional-700 transition-colors duration-300"
+              >
+                Read Full Article
+                <svg class="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    
+    <!-- View All Posts CTA -->
+    <div class="mt-12 text-center">
+      <a 
+        href="/blog" 
+        class="btn btn-outline btn-lg"
+      >
+        View All Blog Posts
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
