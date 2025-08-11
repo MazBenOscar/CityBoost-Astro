@@ -2,42 +2,42 @@
 // Updated for Claude Sonnet 4 and improved capabilities
 
 export const AI_MODELS = {
-  // Claude Models
+  // Claude Models (2025 API)
   claude: {
+    opus4_latest: {
+      id: 'claude-opus-4-1-20250805', // Latest Claude Opus 4.1
+      name: 'Claude Opus 4.1',
+      maxTokens: 8192,
+      contextWindow: 200000,
+      costPer1kTokens: 0.015, // Premium model
+      capabilities: ['reasoning', 'code', 'analysis', 'creative', 'advanced-reasoning'],
+      useFor: ['complex-analysis', 'business-intelligence', 'advanced-content']
+    },
+    opus4: {
+      id: 'claude-opus-4-20250514', // Claude Opus 4
+      name: 'Claude Opus 4',
+      maxTokens: 8192,
+      contextWindow: 200000,
+      costPer1kTokens: 0.015,
+      capabilities: ['reasoning', 'code', 'analysis', 'creative'],
+      useFor: ['content-generation', 'optimization', 'analysis']
+    },
     sonnet4: {
-      id: 'claude-3-5-sonnet-20241022', // Latest Claude Sonnet 4
+      id: 'claude-sonnet-4-20250514', // Claude Sonnet 4 (2025)
       name: 'Claude Sonnet 4',
       maxTokens: 8192,
       contextWindow: 200000,
       costPer1kTokens: 0.003, // $3 per 1M tokens
       capabilities: ['reasoning', 'code', 'analysis', 'creative'],
       useFor: ['content-generation', 'optimization', 'analysis']
-    },
-    sonnet35: {
-      id: 'claude-3-5-sonnet-20240620',
-      name: 'Claude 3.5 Sonnet',
-      maxTokens: 4096,
-      contextWindow: 200000,
-      costPer1kTokens: 0.003,
-      capabilities: ['reasoning', 'code', 'analysis'],
-      useFor: ['content-generation', 'optimization']
-    },
-    haiku: {
-      id: 'claude-3-haiku-20240307',
-      name: 'Claude 3 Haiku',
-      maxTokens: 4096,
-      contextWindow: 200000,
-      costPer1kTokens: 0.00025, // $0.25 per 1M tokens
-      capabilities: ['speed', 'efficiency'],
-      useFor: ['quick-optimization', 'simple-tasks']
     }
   },
   
   // Perplexity Models
   perplexity: {
     sonar: {
-      id: 'llama-3.1-sonar-large-128k-online',
-      name: 'Perplexity Sonar Large',
+      id: 'sonar', // Simplified Perplexity model reference
+      name: 'Perplexity Sonar',
       maxTokens: 4000,
       contextWindow: 127072,
       capabilities: ['web-search', 'citations', 'real-time'],
@@ -62,20 +62,22 @@ export interface AIRequestConfig {
 // Content Generation Specific Models
 export const CONTENT_MODELS = {
   drafting: AI_MODELS.claude.sonnet4,
-  optimization: AI_MODELS.claude.sonnet4, // Upgraded from haiku for better quality
+  optimization: AI_MODELS.claude.sonnet4, // Claude Sonnet 4 for better quality
   research: AI_MODELS.perplexity.sonar,
   planning: AI_MODELS.claude.sonnet4,
-  quick_optimization: AI_MODELS.claude.haiku
+  business_intelligence: AI_MODELS.claude.opus4_latest, // Opus 4.1 for advanced analysis
+  advanced_analysis: AI_MODELS.claude.opus4
 } as const;
 
 // Model Selection Logic
 export function selectOptimalModel(task: string, priority: 'speed' | 'quality' | 'cost' = 'quality') {
   const taskModelMap = {
-    'content-generation': priority === 'speed' ? AI_MODELS.claude.sonnet35 : AI_MODELS.claude.sonnet4,
-    'seo-optimization': priority === 'speed' ? AI_MODELS.claude.haiku : AI_MODELS.claude.sonnet4,
+    'content-generation': priority === 'cost' ? AI_MODELS.claude.sonnet4 : AI_MODELS.claude.opus4,
+    'seo-optimization': priority === 'cost' ? AI_MODELS.claude.sonnet4 : AI_MODELS.claude.opus4,
     'research': AI_MODELS.perplexity.sonar,
     'planning': AI_MODELS.claude.sonnet4,
-    'quick-task': AI_MODELS.claude.haiku
+    'business-intelligence': AI_MODELS.claude.opus4_latest,
+    'advanced-analysis': AI_MODELS.claude.opus4
   };
 
   return taskModelMap[task as keyof typeof taskModelMap] || AI_MODELS.claude.sonnet4;

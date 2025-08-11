@@ -24,11 +24,11 @@ interface ContentDraftingRequest {
   enable_streaming?: boolean;
 }
 
-// AI Models Configuration
+// AI Models Configuration (2025 API)
 const AI_MODELS = {
-  sonnet4: 'claude-3-5-sonnet-20241022', // Latest Claude Sonnet 4
-  sonnet35: 'claude-3-5-sonnet-20240620',
-  haiku: 'claude-3-haiku-20240307'
+  opus4_latest: 'claude-opus-4-1-20250805', // Latest Claude Opus 4.1
+  opus4: 'claude-opus-4-20250514', // Claude Opus 4
+  sonnet4: 'claude-sonnet-4-20250514' // Claude Sonnet 4 (2025)
 };
 
 // Enhanced prompting system

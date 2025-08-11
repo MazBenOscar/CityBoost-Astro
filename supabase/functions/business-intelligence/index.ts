@@ -17,10 +17,12 @@ interface BusinessIntelligenceRequest {
   content_silos?: string[];
 }
 
-// AI Model Configuration
+// AI Model Configuration (2025 API)
 const AI_MODELS = {
-  sonnet4: 'claude-3-5-sonnet-20241022',
-  perplexity_sonar: 'llama-3.1-sonar-large-128k-online'
+  opus4_latest: 'claude-opus-4-1-20250805', // Latest for most comprehensive analysis
+  opus4: 'claude-opus-4-20250514', // For comprehensive business intelligence
+  sonnet4: 'claude-sonnet-4-20250514', // Claude Sonnet 4 (2025)
+  perplexity_sonar: 'sonar' // Simplified Perplexity model reference
 };
 
 // Enhanced business intelligence prompting
@@ -401,7 +403,7 @@ async function makeAIRequest(prompt: string, usePerplexity = false) {
           'anthropic-version': '2023-06-01'
         },
         body: JSON.stringify({
-          model: AI_MODELS.sonnet4,
+          model: AI_MODELS.opus4_latest, // Use the most advanced model for business intelligence
           max_tokens: 8192,
           messages: [{ role: 'user', content: prompt }],
           temperature: 0.3
@@ -413,7 +415,7 @@ async function makeAIRequest(prompt: string, usePerplexity = false) {
         return {
           success: true,
           content: result.content[0].text,
-          model: AI_MODELS.sonnet4
+          model: AI_MODELS.opus4_latest
         };
       }
     } catch (error) {

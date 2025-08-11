@@ -13,10 +13,11 @@ interface OptimizationRequest {
   };
 }
 
-// AI Models Configuration
+// AI Models Configuration (2025 API)
 const AI_MODELS = {
-  sonnet4: 'claude-3-5-sonnet-20241022', // Latest for comprehensive analysis
-  haiku: 'claude-3-haiku-20240307' // For quick optimizations
+  opus4_latest: 'claude-opus-4-1-20250805', // Latest for most comprehensive analysis
+  opus4: 'claude-opus-4-20250514', // For comprehensive analysis
+  sonnet4: 'claude-sonnet-4-20250514' // Claude Sonnet 4 (2025) for quick optimizations
 };
 
 // Enhanced SEO analysis metrics
@@ -348,7 +349,9 @@ Deno.serve(async (req) => {
     // Enhanced optimization with Claude Sonnet 4
     if (claudeApiKey) {
       try {
-        const selectedModel = optimization_type === 'quick' ? AI_MODELS.haiku : AI_MODELS.sonnet4;
+        const selectedModel = optimization_type === 'quick' ? AI_MODELS.sonnet4 : 
+                          optimization_type === 'comprehensive' ? AI_MODELS.opus4 :
+                          AI_MODELS.opus4_latest;
         const optimizationPrompt = generateOptimizationPrompt(article, analysisConfig, optimization_type);
         
         const claudeConfig = {
