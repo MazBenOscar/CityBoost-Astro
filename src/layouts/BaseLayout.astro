@@ -3,6 +3,7 @@ import { THEMES, getThemeColors } from '../utils/config';
 import SEOHead from '../components/seo/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import '../styles/globals.css';
 
 export interface Props {
   title?: string;
@@ -85,12 +86,9 @@ const themeColors = getThemeColors(theme);
     <!-- Theme Colors -->
     <style define:vars={themeColors}>
       :root {
-        --color-primary: var(--color-primary);
-        --color-secondary: var(--color-secondary);
-        --color-accent: var(--color-accent);
-        --color-background: var(--color-background);
-        --color-surface: var(--color-surface);
-        --color-text: var(--color-text);
+        --color-primary: var(--primary);
+        --color-background: var(--background);
+        --color-text: var(--text);
       }
       
       /* Glass morphism effects */

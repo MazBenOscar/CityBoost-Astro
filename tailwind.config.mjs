@@ -62,6 +62,8 @@ export default {
           950: '#431407'
         }
       },
+        'background': 'var(--color-background)',
+        'text': 'var(--color-text)',
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         serif: ['Georgia', 'serif'],
