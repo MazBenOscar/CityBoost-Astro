@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+/* Beauty Salon Theme Variables */
+:root {
+  /* Primary Colors - Rose/Pink Palette */
+  --beauty-primary-50: #fdf2f8;
+  --beauty-primary-100: #fce7f3;
+  --beauty-primary-200: #fbcfe8;
+  --beauty-primary-300: #f9a8d4;
+  --beauty-primary-400: #f472b6;
+  --beauty-primary-500: #ec4899;
+  --beauty-primary-600: #db2777;
+  --beauty-primary-700: #be185d;
+  --beauty-primary-800: #9d174d;
+  --beauty-primary-900: #831843;
+  --beauty-primary-950: #500724;
+
+  /* Secondary Colors - Warm Gold/Orange */
+  --beauty-secondary-50: #fef7ee;
+  --beauty-secondary-100: #fdedd6;
+  --beauty-secondary-200: #fad7ac;
+  --beauty-secondary-300: #f6bb78;
+  --beauty-secondary-400: #f19542;
+  --beauty-secondary-500: #ed771e;
+  --beauty-secondary-600: #de5f14;
+  --beauty-secondary-700: #b84713;
+  --beauty-secondary-800: #933a17;
+  --beauty-secondary-900: #773015;
+  --beauty-secondary-950: #401708;
+
+  /* Accent Colors - Soft Slate */
+  --beauty-accent-50: #f8fafc;
+  --beauty-accent-100: #f1f5f9;
+  --beauty-accent-200: #e2e8f0;
+  --beauty-accent-300: #cbd5e1;
+  --beauty-accent-400: #94a3b8;
+  --beauty-accent-500: #64748b;
+  --beauty-accent-600: #475569;
+  --beauty-accent-700: #334155;
+  --beauty-accent-800: #1e293b;
+  --beauty-accent-900: #0f172a;
+
+  /* Typography */
+  --beauty-font-heading: 'Playfair Display', serif;
+  --beauty-font-body: 'Inter', system-ui, sans-serif;
+  --beauty-font-accent: 'Dancing Script', cursive;
+
+  /* Shadows & Effects */
+  --beauty-shadow-soft: 0 4px 6px -1px rgba(236, 72, 153, 0.1), 0 2px 4px -1px rgba(236, 72, 153, 0.06);
+  --beauty-shadow-glow: 0 0 15px rgba(236, 72, 153, 0.15);
+  --beauty-gradient-primary: linear-gradient(135deg, var(--beauty-primary-500), var(--beauty-secondary-500));
+  --beauty-gradient-soft: linear-gradient(135deg, var(--beauty-primary-50), var(--beauty-secondary-50));
+}
+
+/* Beauty Theme Base Styles */
+.beauty-theme {
+  --primary-50: var(--beauty-primary-50);
+  --primary-100: var(--beauty-primary-100);
+  --primary-500: var(--beauty-primary-500);
+  --primary-600: var(--beauty-primary-600);
+  --primary-700: var(--beauty-primary-700);
+}
+
+/* Typography Enhancements */
+.beauty-heading {
+  font-family: var(--beauty-font-heading);
+  font-weight: 600;
+  background: var(--beauty-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.beauty-accent-text {
+  font-family: var(--beauty-font-accent);
+  color: var(--beauty-primary-600);
+}
+
+.beauty-body-text {
+  font-family: var(--beauty-font-body);
+  color: var(--beauty-accent-700);
+  line-height: 1.7;
+}
+
+/* Buttons & Interactive Elements */
+.btn-beauty-primary {
+  @apply px-8 py-4 rounded-xl font-medium text-white transition-all duration-300;
+  background: var(--beauty-gradient-primary);
+  box-shadow: var(--beauty-shadow-soft);
+}
+
+.btn-beauty-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--beauty-shadow-glow);
+}
+
+.btn-beauty-outline {
+  @apply px-8 py-4 rounded-xl font-medium border-2 transition-all duration-300;
+  border-color: var(--beauty-primary-600);
+  color: var(--beauty-primary-600);
+  background: transparent;
+}
+
+.btn-beauty-outline:hover {
+  background: var(--beauty-primary-50);
+  transform: translateY(-1px);
+  box-shadow: var(--beauty-shadow-soft);
+}
+
+/* Cards & Containers */
+.beauty-card {
+  @apply bg-white rounded-2xl border transition-all duration-300;
+  border-color: var(--beauty-primary-100);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.beauty-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--beauty-shadow-glow);
+  border-color: var(--beauty-primary-200);
+}
+
+.beauty-glass {
+  @apply backdrop-blur-lg rounded-2xl border;
+  background: rgba(253, 242, 248, 0.8);
+  border-color: var(--beauty-primary-200);
+}
+
+/* Service Cards */
+.service-card {
+  @apply relative overflow-hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--beauty-gradient-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Before/After Gallery */
+.before-after-container {
+  @apply relative overflow-hidden rounded-xl;
+}
+
+.before-after-slider {
+  @apply absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2;
+  width: 4px;
+  height: 100%;
+  background: var(--beauty-primary-600);
+  cursor: ew-resize;
+}
+
+.before-after-slider::before,
+.before-after-slider::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--beauty-primary-600);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Team Member Cards */
+.team-member-card {
+  @apply text-center;
+}
+
+.team-member-image {
+  @apply relative overflow-hidden rounded-full mx-auto mb-6;
+  width: 200px;
+  height: 200px;
+}
+
+.team-member-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: var(--beauty-gradient-primary);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.team-member-card:hover .team-member-image::before {
+  opacity: 1;
+}
+
+/* Booking Widget */
+.booking-widget {
+  @apply relative;
+  background: var(--beauty-gradient-soft);
+  border: 1px solid var(--beauty-primary-200);
+}
+
+.booking-form {
+  @apply space-y-6;
+}
+
+.form-input {
+  @apply w-full px-4 py-3 rounded-lg border transition-colors duration-300;
+  border-color: var(--beauty-primary-200);
+  background: white;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--beauty-primary-600);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+.form-select {
+  @apply appearance-none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Testimonials */
+.testimonial-card {
+  @apply relative p-8 text-center;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  font-family: var(--beauty-font-heading);
+  color: var(--beauty-primary-200);
+  line-height: 1;
+}
+
+.stars {
+  @apply flex justify-center space-x-1 mb-4;
+}
+
+.star-filled {
+  color: var(--beauty-secondary-500);
+}
+
+.star-empty {
+  color: var(--beauty-accent-300);
+}
+
+/* Animations */
+@keyframes beautyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes beautyGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+  }
+}
+
+@keyframes beautyFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.beauty-fade-in {
+  animation: beautyFadeIn 0.8s ease-out;
+}
+
+.beauty-glow {
+  animation: beautyGlow 2s ease-in-out infinite;
+}
+
+.beauty-float {
+  animation: beautyFloat 3s ease-in-out infinite;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .beauty-heading {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  
+  .btn-beauty-primary,
+  .btn-beauty-outline {
+    @apply px-6 py-3 text-sm;
+  }
+  
+  .team-member-image {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .beauty-card {
+    @apply bg-gray-900 border-gray-700;
+  }
+  
+  .beauty-body-text {
+    color: var(--beauty-accent-300);
+  }
+  
+  .form-input {
+    @apply bg-gray-800 border-gray-600 text-white;
+  }
+}

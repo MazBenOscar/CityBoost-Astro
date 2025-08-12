@@ -3,6 +3,7 @@ import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { fileURLToPath, URL } from 'node:url';
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,6 +40,12 @@ export default defineConfig({
   ],
   output: 'static',
   vite: {
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@themes': fileURLToPath(new URL('./themes', import.meta.url)),
+      },
+    },
     build: {
       cssMinify: true,
       minify: true,

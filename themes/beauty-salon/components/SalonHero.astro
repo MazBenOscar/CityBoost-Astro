@@ -1,0 +1,492 @@
+---
+export interface Props {
+  salonData?: {
+    name?: string;
+    location?: string;
+    tagline?: string;
+    description?: string;
+    phone?: string;
+    bookingUrl?: string;
+    hours?: string;
+    specialOffer?: string;
+  };
+}
+
+const { salonData } = Astro.props;
+
+const salonName = salonData?.name || 'Bella Vista Beauty Salon';
+const location = salonData?.location || 'Downtown';
+const tagline = salonData?.tagline || 'Where Beauty Meets Artistry';
+const description = salonData?.description || 'Experience luxury beauty services with our team of expert stylists and makeup artists. Transform your look with precision cuts, stunning color, and flawless makeup application.';
+const phone = salonData?.phone || '(555) 123-BEAUTY';
+const bookingUrl = salonData?.bookingUrl || '/book-appointment';
+const hours = salonData?.hours || 'Mon-Sat: 9AM-8PM, Sun: 10AM-6PM';
+const specialOffer = salonData?.specialOffer || 'New clients save 20% on first visit';
+---
+
+<link rel="stylesheet" href="/themes/beauty-salon/styles/beauty-theme.css">
+
+<section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-beauty-primary-50 via-white to-beauty-secondary-50">
+  <!-- Decorative Background Elements -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-gradient-to-r from-beauty-primary-400 to-beauty-secondary-400 beauty-float"></div>
+    <div class="absolute top-40 right-20 w-24 h-24 rounded-full bg-gradient-to-r from-beauty-secondary-400 to-beauty-primary-400 beauty-float" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-32 left-1/4 w-20 h-20 rounded-full bg-gradient-to-r from-beauty-primary-300 to-beauty-secondary-300 beauty-float" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-20 right-1/3 w-28 h-28 rounded-full bg-gradient-to-r from-beauty-secondary-300 to-beauty-primary-300 beauty-float" style="animation-delay: 0.5s;"></div>
+  </div>
+
+  <!-- Sparkle Effects -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/4 left-1/5 w-2 h-2 bg-beauty-primary-400 rounded-full animate-ping"></div>
+    <div class="absolute top-1/3 right-1/4 w-1 h-1 bg-beauty-secondary-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-1/3 left-1/3 w-1.5 h-1.5 bg-beauty-primary-300 rounded-full animate-ping" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-1/4 right-1/5 w-1 h-1 bg-beauty-secondary-300 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Hero Content -->
+      <div class="beauty-fade-in">
+          <!-- Special Offer Badge -->
+          {specialOffer && (
+            <div class="inline-flex items-center px-4 py-2 bg-beauty-secondary-100 text-beauty-secondary-800 rounded-full text-sm font-medium mb-6 border border-beauty-secondary-200">
+              <svg class="w-4 h-4 mr-2 text-beauty-secondary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd" />
+              </svg>
+              {specialOffer}
+            </div>
+          )}
+          
+          <!-- Enhanced Main Heading -->
+          <h1 style="margin-bottom: 1.5rem;">
+            <span style="font-size: clamp(3rem, 8vw, 5rem); background: linear-gradient(135deg, #ec4899, #f97316, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; margin-bottom: 0.5rem; display: block; font-weight: 700;">
+              {salonName}
+            </span>
+            <span style="font-family: 'Dancing Script', cursive; font-size: clamp(1.5rem, 4vw, 2.5rem); color: #db2777; margin-bottom: 1.5rem; display: block; line-height: 1.2;">
+              {tagline}
+            </span>
+          </h1>
+          
+          <!-- Location -->
+          <div class="flex items-center justify-center mb-6">
+            <svg class="w-5 h-5 text-beauty-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="text-beauty-accent-600 font-medium">Located in {location}</span>
+          </div>
+          
+          <!-- Enhanced Description -->
+          <p style="font-size: 1.125rem; line-height: 1.75; color: #334155; margin-bottom: 1.5rem; max-width: 36rem; margin-left: auto; margin-right: auto;">
+            Experience luxury beauty services with our team of expert stylists and 
+            makeup artists. Available at our premium salon or in the comfort of your home.
+          </p>
+          
+          <!-- Enhanced Mobile Service Highlight -->
+          <div class="mobile-service-highlight" style="position: relative; background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(237, 119, 30, 0.05)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; overflow: hidden; animation: slideInUp 0.6s ease-out; max-width: 400px; margin-left: auto; margin-right: auto;">
+            <div style="display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; gap: 10px;">
+              <div style="font-size: 1.1rem;">📱</div>
+              <div style="text-align: center;">
+                <span style="font-weight: 600; color: #be185d; font-size: 0.95rem; display: block;">Mobile services available 7 days</span>
+                <span style="font-size: 0.8rem; color: #db2777; opacity: 0.8;">We bring the salon to you</span>
+              </div>
+              <div style="position: absolute; top: -6px; right: -6px; background: #ed771e; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; font-weight: 600;">New!</div>
+            </div>
+            <div class="highlight-glow" style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 3s infinite;"></div>
+          </div>
+          
+          <!-- Enhanced CTA Container -->
+          <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-bottom: 2rem;">
+            <!-- Enhanced Book Button -->
+            <button 
+              class="enhanced-book-btn"
+              onclick="showServiceSelectionModal()"
+              style="background: linear-gradient(135deg, #ec4899, #ed771e); border: none; border-radius: 16px; padding: 20px 32px; color: white; cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease; min-width: 320px; max-width: 90vw; box-shadow: 0 8px 25px rgba(236, 72, 153, 0.25); animation: slideInUp 0.6s ease-out 0.2s both, pulse 4s ease-in-out infinite;"
+            >
+              <div style="display: flex; align-items: center; gap: 12px; position: relative; z-index: 2;">
+                <div style="font-size: 1.3rem;">📅</div>
+                <div style="display: flex; flex-direction: column; align-items: flex-start; flex: 1;">
+                  <span style="font-size: 1.1rem; font-weight: 600; margin-bottom: 2px;">Book Appointment</span>
+                  <span style="font-size: 0.85rem; opacity: 0.9; font-weight: 400;">Choose mobile or salon during booking</span>
+                </div>
+                <div class="btn-arrow" style="font-size: 1.2rem; transition: transform 0.3s ease;">→</div>
+              </div>
+              <div class="btn-shine" style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease;"></div>
+            </button>
+            
+            <!-- Enhanced Call Button -->
+            <button 
+              class="enhanced-call-btn"
+              onclick={`window.location.href='tel:${phone}'`}
+              style="display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border: 2px solid #db2777; color: #db2777; background: transparent; border-radius: 16px; cursor: pointer; transition: all 0.3s ease; min-width: 320px; max-width: 90vw; font-weight: 500; text-decoration: none;"
+            >
+              <div style="font-size: 1.1rem;">📞</div>
+              <span>Call Now</span>
+            </button>
+          </div>
+          
+          <!-- Enhanced Trust Signals -->
+          <div class="enhanced-trust-container" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border: 1px solid #fbcfe8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; box-shadow: 0 8px 32px rgba(236, 72, 153, 0.1); margin-top: 32px; animation: slideInUp 0.6s ease-out 0.4s both;">
+            
+            <!-- Rating Section -->
+            <div style="text-align: center;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <div style="font-size: 1.2rem;">⭐⭐⭐⭐⭐</div>
+                <span style="font-weight: 600; color: #db2777;">4.9/5</span>
+              </div>
+              <div style="font-size: 0.875rem; color: #475569;">500+ Reviews</div>
+            </div>
+            
+            <!-- Enhanced Service Badges -->
+            <div class="service-types" style="display: flex; gap: 12px;">
+              <div class="service-badge salon-badge" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; background: linear-gradient(135deg, #fdf2f8, #fce7f3); color: #be185d; border: 1px solid #fbcfe8;">
+                <div>✨</div>
+                <span>Premium Salon</span>
+              </div>
+              <div class="service-badge mobile-badge" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; background: linear-gradient(135deg, #fef7ee, #fdedd6); color: #c2410c; border: 1px solid #fad7ac;">
+                <div>🚗</div>
+                <span>Mobile Service</span>
+              </div>
+            </div>
+            
+            <!-- Enhanced Credentials -->
+            <div class="credentials-section" style="display: flex; gap: 8px;">
+              <div class="credential" style="display: flex; align-items: center; gap: 4px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.8rem; color: #475569; transition: all 0.3s ease;">
+                <div>🏆</div>
+                <span>Licensed</span>
+              </div>
+              <div class="credential" style="display: flex; align-items: center; gap: 4px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.8rem; color: #475569; transition: all 0.3s ease;">
+                <div>🛡️</div>
+                <span>Insured</span>
+              </div>
+              <div class="credential" style="display: flex; align-items: center; gap: 4px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.8rem; color: #475569; transition: all 0.3s ease;">
+                <div>⭐</div>
+                <span>Certified</span>
+              </div>
+            </div>
+            
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <div class="w-6 h-10 border-2 border-beauty-primary-400 rounded-full flex justify-center">
+      <div class="w-1 h-3 bg-beauty-primary-400 rounded-full mt-2 animate-pulse"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Add beauty theme CSS variables if not included globally */
+  :root {
+    --beauty-primary-50: #fdf2f8;
+    --beauty-primary-100: #fce7f3;
+    --beauty-primary-200: #fbcfe8;
+    --beauty-primary-300: #f9a8d4;
+    --beauty-primary-400: #f472b6;
+    --beauty-primary-500: #ec4899;
+    --beauty-primary-600: #db2777;
+    --beauty-primary-700: #be185d;
+    --beauty-primary-800: #9d174d;
+    --beauty-primary-900: #831843;
+    
+    --beauty-secondary-50: #fef7ee;
+    --beauty-secondary-100: #fdedd6;
+    --beauty-secondary-200: #fad7ac;
+    --beauty-secondary-300: #f6bb78;
+    --beauty-secondary-400: #f19542;
+    --beauty-secondary-500: #ed771e;
+    --beauty-secondary-600: #de5f14;
+    --beauty-secondary-700: #b84713;
+    --beauty-secondary-800: #933a17;
+    --beauty-secondary-900: #773015;
+    
+    --beauty-accent-50: #f8fafc;
+    --beauty-accent-100: #f1f5f9;
+    --beauty-accent-200: #e2e8f0;
+    --beauty-accent-300: #cbd5e1;
+    --beauty-accent-400: #94a3b8;
+    --beauty-accent-500: #64748b;
+    --beauty-accent-600: #475569;
+    --beauty-accent-700: #334155;
+    --beauty-accent-800: #1e293b;
+    --beauty-accent-900: #0f172a;
+  }
+
+  .btn-smart-booking {
+    background: linear-gradient(135deg, #ec4899 0%, #ed771e 100%);
+    padding: 16px 32px;
+    border-radius: 12px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 280px;
+  }
+
+  .btn-smart-booking .main-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .btn-smart-booking .sub-text {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: 400;
+  }
+
+  .btn-smart-booking:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+  }
+
+  .enhanced-trust-signals {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid #fbcfe8;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rating-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stars {
+    color: #ed771e;
+    font-size: 1rem;
+  }
+
+  .rating-text {
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .review-count {
+    font-size: 0.875rem;
+    color: #475569;
+  }
+
+  .service-types {
+    font-size: 0.8rem;
+    color: #db2777;
+    font-weight: 500;
+  }
+
+  .service-highlight {
+    font-size: 0.95rem;
+  }
+
+  /* Enhanced Button Hover Effects with Pulse */
+  .enhanced-book-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .enhanced-book-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    animation: pulse 2s infinite;
+    z-index: 1;
+  }
+
+  .enhanced-book-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(236, 72, 153, 0.35);
+  }
+
+  .enhanced-book-btn:active {
+    transform: translateY(0);
+  }
+
+  .enhanced-book-btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .enhanced-book-btn:hover .btn-shine {
+    left: 100%;
+  }
+
+  .enhanced-call-btn:hover {
+    background: #db2777;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+  }
+
+  /* Service Badge Hover Effects */
+  .service-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  /* Credential Hover Effects */
+  .credential:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+  }
+
+  /* Background Enhancements */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(237, 119, 30, 0.1) 0%, transparent 70%);
+    animation: float 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .enhanced-book-btn {
+      min-width: 280px;
+      padding: 18px 24px;
+    }
+    
+    .enhanced-book-btn > div {
+      gap: 8px;
+    }
+    
+    .enhanced-trust-signals {
+      padding: 20px;
+      margin-top: 24px;
+    }
+    
+    .service-badges {
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    
+    .service-badge {
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  // Service Selection Modal
+  function showServiceSelectionModal() {
+    const modal = document.createElement('div');
+    modal.className = 'booking-modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+    modal.innerHTML = `
+      <div class="modal-content bg-white rounded-2xl p-8 max-w-md mx-4 transform transition-all">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">How would you like to book?</h3>
+        <div class="service-options space-y-4">
+          <button class="service-option-btn w-full p-4 border-2 border-pink-200 rounded-xl hover:border-pink-400 transition-all group" onclick="bookService('salon')">
+            <div class="flex items-center">
+              <div class="text-2xl mr-4">✨</div>
+              <div class="text-left">
+                <h4 class="font-semibold text-gray-800 group-hover:text-pink-600">Visit Our Salon</h4>
+                <p class="text-gray-600 text-sm">Full luxury experience with premium amenities</p>
+              </div>
+            </div>
+          </button>
+          <button class="service-option-btn w-full p-4 border-2 border-pink-200 rounded-xl hover:border-pink-400 transition-all group" onclick="bookService('mobile')">
+            <div class="flex items-center">
+              <div class="text-2xl mr-4">🚗</div>
+              <div class="text-left">
+                <h4 class="font-semibold text-gray-800 group-hover:text-pink-600">Mobile Service</h4>
+                <p class="text-gray-600 text-sm">We come to you - available 7 days a week</p>
+              </div>
+            </div>
+          </button>
+        </div>
+        <button onclick="closeModal()" class="mt-6 w-full py-2 text-gray-600 hover:text-gray-800 text-sm">
+          Cancel
+        </button>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Add animation
+    setTimeout(() => {
+      modal.querySelector('.modal-content').style.transform = 'scale(1)';
+    }, 10);
+    
+    // Close on backdrop click
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  }
+  
+  function bookService(type) {
+    const baseUrl = '/themes/beauty-salon/book-appointment';
+    window.location.href = `${baseUrl}?type=${type}`;
+  }
+  
+  function closeModal() {
+    const modal = document.querySelector('.booking-modal');
+    if (modal) {
+      modal.querySelector('.modal-content').style.transform = 'scale(0.95)';
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        modal.remove();
+      }, 200);
+    }
+  }
+</script>

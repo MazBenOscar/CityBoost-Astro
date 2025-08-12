@@ -1,0 +1,410 @@
+---
+import BeautyLayout from '@themes/beauty-salon/layouts/BeautyLayout.astro';
+
+const title = "Contact Bella Vista Beauty Salon - Book Your Appointment Today";
+const description = "Get in touch with our expert beauty team. Book appointments, ask questions, or schedule a free consultation. We serve both mobile and in-salon clients.";
+---
+
+<BeautyLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-beauty-primary-50 to-beauty-secondary-50 py-20">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-2 bg-beauty-primary-100 text-beauty-primary-800 rounded-full text-sm font-medium mb-6">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          Contact Us
+        </div>
+        
+        <h1 class="beauty-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          Let's Create Your Perfect Look
+        </h1>
+        
+        <p class="text-lg md:text-xl beauty-body-text max-w-3xl mx-auto mb-8">
+          Ready to transform your style? Get in touch with our expert team to book your appointment, schedule a consultation, or ask any questions about our services.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="tel:(555) 123-BEAUTY" class="btn-beauty-primary">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            Call (555) 123-BEAUTY
+          </a>
+          <a href="/themes/beauty-salon/book-appointment" class="btn-beauty-outline">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Book Online
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information & Form -->
+  <section class="py-16 bg-white">
+    <div class="container-custom">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12">
+          
+          <!-- Contact Information -->
+          <div>
+            <h2 class="text-3xl font-bold text-beauty-900 mb-8">Get In Touch</h2>
+            
+            <!-- Contact Methods -->
+            <div class="space-y-6 mb-8">
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-beauty-primary-100 text-beauty-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-beauty-900 mb-1">Phone</h3>
+                  <p class="beauty-body-text">
+                    <a href="tel:(555) 123-BEAUTY" class="text-beauty-primary-600 hover:text-beauty-primary-700 font-medium">
+                      (555) 123-BEAUTY
+                    </a>
+                  </p>
+                  <p class="text-beauty-600 text-sm">Mon-Sat: 9AM-8PM, Sun: 10AM-6PM</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-beauty-primary-100 text-beauty-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-beauty-900 mb-1">Email</h3>
+                  <p class="beauty-body-text">
+                    <a href="mailto:hello@bellavistabeauty.com" class="text-beauty-primary-600 hover:text-beauty-primary-700 font-medium">
+                      hello@bellavistabeauty.com
+                    </a>
+                  </p>
+                  <p class="text-beauty-600 text-sm">We respond within 24 hours</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-beauty-primary-100 text-beauty-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-beauty-900 mb-1">Salon Location</h3>
+                  <p class="beauty-body-text">
+                    123 Beauty Boulevard<br>
+                    Downtown, CA 90210
+                  </p>
+                  <p class="text-beauty-600 text-sm">Free parking available</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-beauty-primary-100 text-beauty-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-beauty-900 mb-1">Mobile Services</h3>
+                  <p class="beauty-body-text">
+                    We come to you!<br>
+                    Service area within 25 miles
+                  </p>
+                  <p class="text-beauty-600 text-sm">Travel fees may apply</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service Areas -->
+            <div class="beauty-glass p-6 rounded-2xl">
+              <h3 class="text-lg font-semibold text-beauty-900 mb-4">Areas We Serve</h3>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <a href="/themes/beauty-salon/service-areas/downtown-miami" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">Downtown Miami</a>
+                <a href="/themes/beauty-salon/service-areas/coral-gables" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">Coral Gables</a>
+                <a href="/themes/beauty-salon/service-areas/south-beach" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">South Beach</a>
+                <a href="/themes/beauty-salon/service-areas/brickell" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">Brickell</a>
+                <a href="/themes/beauty-salon/service-areas/coconut-grove" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">Coconut Grove</a>
+                <a href="/themes/beauty-salon/service-areas/wynwood" class="text-beauty-700 hover:text-beauty-primary-600 transition-colors">Wynwood</a>
+              </div>
+              <p class="text-beauty-600 text-xs mt-3">Don't see your area? Call us - we might still be able to serve you!</p>
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <div>
+            <div class="beauty-card p-8">
+              <h2 class="text-2xl font-bold text-beauty-900 mb-6">Send Us a Message</h2>
+              
+              <form id="contactForm" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="firstName" class="block text-sm font-medium text-beauty-900 mb-2">
+                      First Name *
+                    </label>
+                    <input 
+                      type="text" 
+                      id="firstName" 
+                      name="firstName" 
+                      required
+                      class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all"
+                      placeholder="Your first name"
+                    >
+                  </div>
+                  <div>
+                    <label for="lastName" class="block text-sm font-medium text-beauty-900 mb-2">
+                      Last Name *
+                    </label>
+                    <input 
+                      type="text" 
+                      id="lastName" 
+                      name="lastName" 
+                      required
+                      class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all"
+                      placeholder="Your last name"
+                    >
+                  </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-beauty-900 mb-2">
+                      Email *
+                    </label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      required
+                      class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all"
+                      placeholder="your@email.com"
+                    >
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-beauty-900 mb-2">
+                      Phone
+                    </label>
+                    <input 
+                      type="tel" 
+                      id="phone" 
+                      name="phone"
+                      class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all"
+                      placeholder="(555) 123-4567"
+                    >
+                  </div>
+                </div>
+                
+                <div>
+                  <label for="serviceType" class="block text-sm font-medium text-beauty-900 mb-2">
+                    Service Interest
+                  </label>
+                  <select 
+                    id="serviceType" 
+                    name="serviceType"
+                    class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all"
+                  >
+                    <option value="">Select a service...</option>
+                    <option value="hair-cut">Hair Cut & Style</option>
+                    <option value="hair-color">Hair Color & Highlights</option>
+                    <option value="makeup">Professional Makeup</option>
+                    <option value="bridal">Bridal Services</option>
+                    <option value="treatments">Hair Treatments</option>
+                    <option value="extensions">Hair Extensions</option>
+                    <option value="consultation">Free Consultation</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label for="serviceLocation" class="block text-sm font-medium text-beauty-900 mb-2">
+                    Preferred Location
+                  </label>
+                  <div class="grid grid-cols-2 gap-4">
+                    <label class="flex items-center">
+                      <input type="radio" name="serviceLocation" value="salon" class="mr-2 text-beauty-primary-600">
+                      <span class="text-sm">In-Salon</span>
+                    </label>
+                    <label class="flex items-center">
+                      <input type="radio" name="serviceLocation" value="mobile" class="mr-2 text-beauty-primary-600">
+                      <span class="text-sm">Mobile (Your Location)</span>
+                    </label>
+                  </div>
+                </div>
+                
+                <div>
+                  <label for="message" class="block text-sm font-medium text-beauty-900 mb-2">
+                    Message *
+                  </label>
+                  <textarea 
+                    id="message" 
+                    name="message" 
+                    rows="5" 
+                    required
+                    class="w-full px-4 py-3 border border-beauty-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-beauty-primary-500 focus:border-transparent transition-all resize-vertical"
+                    placeholder="Tell us about your beauty goals, preferred dates, or any questions you have..."
+                  ></textarea>
+                </div>
+                
+                <div class="flex items-start">
+                  <input 
+                    type="checkbox" 
+                    id="consent" 
+                    name="consent" 
+                    required
+                    class="mt-1 mr-3 text-beauty-primary-600"
+                  >
+                  <label for="consent" class="text-sm text-beauty-700">
+                    I agree to receive communications from Bella Vista Beauty and understand that I can unsubscribe at any time. *
+                  </label>
+                </div>
+                
+                <button 
+                  type="submit" 
+                  class="w-full btn-beauty-primary text-center"
+                >
+                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                  </svg>
+                  Send Message
+                </button>
+                
+                <p class="text-xs text-beauty-600 text-center">
+                  We'll get back to you within 24 hours. For urgent requests, please call us directly.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-beauty-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-beauty-900 mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-lg text-beauty-700">
+            Have questions? We have answers!
+          </p>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="beauty-card p-6">
+            <button class="faq-toggle w-full text-left flex items-center justify-between" data-target="faq-1">
+              <h3 class="text-lg font-semibold text-beauty-900">How do I book an appointment?</h3>
+              <svg class="w-5 h-5 text-beauty-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="faq-1" class="faq-content hidden pt-4">
+              <p class="beauty-body-text">
+                You can book online through our website, call us at (555) 123-BEAUTY, or send us a message through our contact form. We recommend booking in advance, especially for color services and special occasions.
+              </p>
+            </div>
+          </div>
+          
+          <div class="beauty-card p-6">
+            <button class="faq-toggle w-full text-left flex items-center justify-between" data-target="faq-2">
+              <h3 class="text-lg font-semibold text-beauty-900">Do you offer mobile services?</h3>
+              <svg class="w-5 h-5 text-beauty-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="faq-2" class="faq-content hidden pt-4">
+              <p class="beauty-body-text">
+                Yes! We offer mobile beauty services within a 25-mile radius of our salon. Many of our services can be performed at your home, office, or event location. Travel fees may apply depending on distance.
+              </p>
+            </div>
+          </div>
+          
+          <div class="beauty-card p-6">
+            <button class="faq-toggle w-full text-left flex items-center justify-between" data-target="faq-3">
+              <h3 class="text-lg font-semibold text-beauty-900">What should I expect during a consultation?</h3>
+              <svg class="w-5 h-5 text-beauty-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="faq-3" class="faq-content hidden pt-4">
+              <p class="beauty-body-text">
+                During your free consultation, we'll discuss your beauty goals, assess your hair and skin, and recommend services that will work best for you. We'll also go over pricing and answer any questions you have.
+              </p>
+            </div>
+          </div>
+          
+          <div class="beauty-card p-6">
+            <button class="faq-toggle w-full text-left flex items-center justify-between" data-target="faq-4">
+              <h3 class="text-lg font-semibold text-beauty-900">What is your cancellation policy?</h3>
+              <svg class="w-5 h-5 text-beauty-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="faq-4" class="faq-content hidden pt-4">
+              <p class="beauty-body-text">
+                We require 24-hour notice for cancellations to avoid a cancellation fee. For same-day cancellations or no-shows, a fee may apply. We understand emergencies happen - just give us a call and we'll work with you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BeautyLayout>
+
+<script>
+  // FAQ Toggle Functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const content = document.getElementById(targetId);
+        const icon = this.querySelector('svg');
+        
+        // Toggle content visibility
+        if (content.classList.contains('hidden')) {
+          content.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          content.classList.add('hidden');
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+  });
+  
+  // Contact Form Handling
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Simple validation
+    if (!data.firstName || !data.lastName || !data.email || !data.message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    
+    // In production, you would send this data to your backend
+    console.log('Form data:', data);
+    
+    // Show success message
+    alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+    
+    // Reset form
+    this.reset();
+  });
+</script>

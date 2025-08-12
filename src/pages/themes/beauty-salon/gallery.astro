@@ -1,0 +1,372 @@
+---
+import BeautyLayout from '@themes/beauty-salon/layouts/BeautyLayout.astro';
+
+const title = "Gallery - Before & After Transformations | Bella Vista Beauty";
+const description = "See stunning transformations from our expert stylists and makeup artists. Browse our gallery of hair cuts, colors, styling, and makeup work.";
+
+// Sample gallery data - in production, this would come from a CMS or database
+const galleryItems = [
+  {
+    id: 1,
+    category: 'hair-color',
+    title: 'Balayage Transformation',
+    description: 'Beautiful dimensional balayage with warm tones',
+    beforeImage: '/placeholder-before-1.jpg',
+    afterImage: '/placeholder-after-1.jpg',
+    service: 'Balayage Full Head',
+    stylist: 'Sarah Martinez'
+  },
+  {
+    id: 2,
+    category: 'makeup',
+    title: 'Bridal Makeup',
+    description: 'Elegant bridal look with natural glam',
+    beforeImage: '/placeholder-before-2.jpg',
+    afterImage: '/placeholder-after-2.jpg',
+    service: 'Bridal Makeup',
+    stylist: 'Jessica Chen'
+  },
+  {
+    id: 3,
+    category: 'hair-cut',
+    title: 'Modern Bob Cut',
+    description: 'Chic bob with subtle layering',
+    beforeImage: '/placeholder-before-3.jpg',
+    afterImage: '/placeholder-after-3.jpg',
+    service: 'Precision Cut & Style',
+    stylist: 'Maria Rodriguez'
+  },
+  {
+    id: 4,
+    category: 'hair-color',
+    title: 'Color Correction',
+    description: 'From damaged blonde to healthy brunette',
+    beforeImage: '/placeholder-before-4.jpg',
+    afterImage: '/placeholder-after-4.jpg',
+    service: 'Color Correction',
+    stylist: 'Sarah Martinez'
+  },
+  {
+    id: 5,
+    category: 'makeup',
+    title: 'Evening Glam',
+    description: 'Dramatic smoky eye for special event',
+    beforeImage: '/placeholder-before-5.jpg',
+    afterImage: '/placeholder-after-5.jpg',
+    service: 'Formal Event Makeup',
+    stylist: 'Jessica Chen'
+  },
+  {
+    id: 6,
+    category: 'hair-styling',
+    title: 'Formal Updo',
+    description: 'Elegant updo for wedding guest',
+    beforeImage: '/placeholder-before-6.jpg',
+    afterImage: '/placeholder-after-6.jpg',
+    service: 'Formal Hair Styling',
+    stylist: 'Maria Rodriguez'
+  }
+];
+
+const categories = [
+  { id: 'all', name: 'All Work', count: galleryItems.length },
+  { id: 'hair-color', name: 'Hair Color', count: galleryItems.filter(item => item.category === 'hair-color').length },
+  { id: 'hair-cut', name: 'Hair Cuts', count: galleryItems.filter(item => item.category === 'hair-cut').length },
+  { id: 'hair-styling', name: 'Hair Styling', count: galleryItems.filter(item => item.category === 'hair-styling').length },
+  { id: 'makeup', name: 'Makeup', count: galleryItems.filter(item => item.category === 'makeup').length },
+];
+---
+
+<BeautyLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-beauty-primary-50 to-beauty-secondary-50 py-20">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-2 bg-beauty-primary-100 text-beauty-primary-800 rounded-full text-sm font-medium mb-6">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+          </svg>
+          Our Portfolio
+        </div>
+        
+        <h1 class="beauty-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          Beauty Transformations
+        </h1>
+        
+        <p class="text-lg md:text-xl beauty-body-text max-w-3xl mx-auto mb-8">
+          Discover the artistry and expertise of our team through stunning before and after transformations. Every image tells a story of confidence, beauty, and professional excellence.
+        </p>
+        
+        <a href="/themes/beauty-salon/book-appointment" class="btn-beauty-primary">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Book Your Transformation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="py-8 bg-white sticky top-20 z-40 border-b border-beauty-primary-100">
+    <div class="container-custom">
+      <div class="flex flex-wrap justify-center gap-4">
+        {categories.map((category) => (
+          <button 
+            class="gallery-filter-btn active:ring-2 active:ring-beauty-primary-500" 
+            data-filter={category.id}
+            data-category={category.id === 'all' ? 'all' : category.id}
+          >
+            {category.name}
+            <span class="ml-2 text-xs opacity-75">({category.count})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="py-16 bg-white">
+    <div class="container-custom">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+        {galleryItems.map((item) => (
+          <div class="gallery-item" data-category={item.category}>
+            <div class="beauty-card p-0 overflow-hidden group cursor-pointer" onclick={`openModal(${item.id})`}>
+              <!-- Before/After Image Container -->
+              <div class="relative aspect-square overflow-hidden">
+                <!-- Placeholder for Before Image -->
+                <div class="absolute inset-0 bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 flex items-center justify-center">
+                  <div class="text-center">
+                    <svg class="w-16 h-16 text-beauty-primary-400 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                    </svg>
+                    <div class="text-beauty-primary-600 text-sm font-medium">Before & After</div>
+                    <div class="text-beauty-primary-500 text-xs">{item.service}</div>
+                  </div>
+                </div>
+                
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                  <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="bg-white rounded-full p-3">
+                      <svg class="w-6 h-6 text-beauty-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Content -->
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-semibold text-beauty-900 group-hover:text-beauty-primary-600 transition-colors">
+                    {item.title}
+                  </h3>
+                  <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">
+                    {item.category === 'hair-color' && 'Color'}
+                    {item.category === 'hair-cut' && 'Cut'}
+                    {item.category === 'hair-styling' && 'Styling'}
+                    {item.category === 'makeup' && 'Makeup'}
+                  </span>
+                </div>
+                
+                <p class="beauty-body-text text-sm mb-3">
+                  {item.description}
+                </p>
+                
+                <div class="flex items-center justify-between text-xs text-beauty-600">
+                  <span>By {item.stylist}</span>
+                  <span>{item.service}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 bg-beauty-50">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-beauty-900 mb-4">
+          Ready for Your Transformation?
+        </h2>
+        <p class="text-lg text-beauty-700 mb-8">
+          Let our expert team create a stunning look that's uniquely you. Book your consultation today and discover what's possible.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/themes/beauty-salon/book-appointment" class="btn-beauty-primary">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Book Appointment
+          </a>
+          <a href="/themes/beauty-salon/contact" class="btn-beauty-outline">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Free Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Gallery Images -->
+  <div id="galleryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 invisible transition-all duration-300">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="modalTitle" class="text-2xl font-bold text-beauty-900"></h3>
+            <button 
+              onclick="closeModal()" 
+              class="w-8 h-8 flex items-center justify-center text-beauty-600 hover:text-beauty-900 rounded-full hover:bg-beauty-100 transition-colors"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <h4 class="text-sm font-medium text-beauty-600 mb-2">Before</h4>
+              <div class="aspect-square bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                  <svg class="w-12 h-12 text-beauty-primary-400 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                  </svg>
+                  <div class="text-beauty-primary-600 text-sm">Before Image</div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 class="text-sm font-medium text-beauty-600 mb-2">After</h4>
+              <div class="aspect-square bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                  <svg class="w-12 h-12 text-beauty-primary-400 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                  </svg>
+                  <div class="text-beauty-primary-600 text-sm">After Image</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center">
+            <p id="modalDescription" class="beauty-body-text mb-4"></p>
+            <div class="flex items-center justify-center gap-6 text-sm text-beauty-600 mb-6">
+              <span>Service: <span id="modalService" class="font-medium"></span></span>
+              <span>Stylist: <span id="modalStylist" class="font-medium"></span></span>
+            </div>
+            <a href="/themes/beauty-salon/book-appointment" class="btn-beauty-primary">
+              Book Similar Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BeautyLayout>
+
+<style>
+  .gallery-filter-btn {
+    @apply px-4 py-2 rounded-full border-2 border-beauty-200 text-beauty-700 font-medium transition-all duration-200 hover:border-beauty-400 hover:bg-beauty-50;
+  }
+  
+  .gallery-filter-btn.active {
+    @apply bg-beauty-600 border-beauty-600 text-white hover:bg-beauty-700 hover:border-beauty-700;
+  }
+  
+  .gallery-item {
+    @apply transition-all duration-300;
+  }
+  
+  .gallery-item.filtered-out {
+    @apply opacity-0 scale-95 pointer-events-none;
+  }
+</style>
+
+<script define:vars={{ galleryItems }}>
+  // Gallery filtering
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    // Set initial active state
+    filterButtons[0].classList.add('active');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const filter = this.getAttribute('data-category');
+        
+        // Update active button
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Filter gallery items
+        galleryItems.forEach(item => {
+          const itemCategory = item.getAttribute('data-category');
+          
+          if (filter === 'all' || itemCategory === filter) {
+            item.classList.remove('filtered-out');
+          } else {
+            item.classList.add('filtered-out');
+          }
+        });
+      });
+    });
+  });
+  
+  // Modal functionality
+  function openModal(itemId) {
+    const item = galleryItems.find(item => item.id === itemId);
+    if (!item) return;
+    
+    const modal = document.getElementById('galleryModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalService = document.getElementById('modalService');
+    const modalStylist = document.getElementById('modalStylist');
+    
+    modalTitle.textContent = item.title;
+    modalDescription.textContent = item.description;
+    modalService.textContent = item.service;
+    modalStylist.textContent = item.stylist;
+    
+    modal.classList.remove('opacity-0', 'invisible');
+    modal.classList.add('opacity-100', 'visible');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal() {
+    const modal = document.getElementById('galleryModal');
+    modal.classList.add('opacity-0', 'invisible');
+    modal.classList.remove('opacity-100', 'visible');
+    document.body.style.overflow = 'auto';
+  }
+  
+  // Close modal on outside click
+  document.getElementById('galleryModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+  
+  // Close modal on escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+  
+  // Make openModal available globally
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+</script>

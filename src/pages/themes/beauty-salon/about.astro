@@ -1,0 +1,277 @@
+---
+import BeautyLayout from '@themes/beauty-salon/layouts/BeautyLayout.astro';
+
+const title = "About Bella Vista Beauty Salon - Professional Hair & Makeup Artists";
+const description = "Meet our passionate team of licensed beauty professionals. Learn about our story, values, and commitment to making you look and feel your absolute best.";
+---
+
+<BeautyLayout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-beauty-primary-50 to-beauty-secondary-50 py-20">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-2 bg-beauty-primary-100 text-beauty-primary-800 rounded-full text-sm font-medium mb-6">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          About Our Salon
+        </div>
+        
+        <h1 class="beauty-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          Where Beauty Meets Artistry
+        </h1>
+        
+        <p class="text-lg md:text-xl beauty-body-text max-w-3xl mx-auto">
+          At Bella Vista Beauty, we believe every person deserves to feel confident and beautiful. Our passionate team of professionals is dedicated to bringing out your natural radiance through expert care and personalized service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="py-16 bg-white">
+    <div class="container-custom">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-beauty-900 mb-6">
+              Our Story
+            </h2>
+            <div class="space-y-4 beauty-body-text">
+              <p>
+                Founded in 2010, Bella Vista Beauty began as a dream to create a space where artistry meets expertise. What started as a small salon has grown into a premier beauty destination, serving clients who value quality, professionalism, and personalized care.
+              </p>
+              <p>
+                We believe that beauty is not one-size-fits-all. Every client who walks through our doors receives a customized experience tailored to their unique style, lifestyle, and beauty goals. Our team takes the time to listen, understand, and create looks that enhance your natural features.
+              </p>
+              <p>
+                Over the years, we've expanded our services to include mobile beauty treatments, bringing the luxury salon experience directly to your home, office, or special event. Whether you're preparing for your wedding day or simply treating yourself to some self-care, we're here to make you look and feel amazing.
+              </p>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <div class="beauty-glass p-8 rounded-2xl">
+              <div class="grid grid-cols-2 gap-6">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-beauty-primary-600 mb-2">14+</div>
+                  <div class="text-beauty-700 text-sm">Years of Experience</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-beauty-primary-600 mb-2">5000+</div>
+                  <div class="text-beauty-700 text-sm">Happy Clients</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-beauty-primary-600 mb-2">8</div>
+                  <div class="text-beauty-700 text-sm">Expert Stylists</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-beauty-primary-600 mb-2">4.9★</div>
+                  <div class="text-beauty-700 text-sm">Average Rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Values -->
+  <section class="py-16 bg-beauty-50">
+    <div class="container-custom">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-beauty-900 mb-4">
+            Our Values
+          </h2>
+          <p class="text-lg text-beauty-700 max-w-2xl mx-auto">
+            Everything we do is guided by our core values and commitment to excellence
+          </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Excellence</h3>
+            <p class="beauty-body-text text-sm">
+              We never compromise on quality. Every service is performed with precision, using premium products and advanced techniques.
+            </p>
+          </div>
+          
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Personalization</h3>
+            <p class="beauty-body-text text-sm">
+              Every client is unique. We take time to understand your vision and create customized looks that reflect your personal style.
+            </p>
+          </div>
+          
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Passion</h3>
+            <p class="beauty-body-text text-sm">
+              Beauty is our passion, not just our profession. We genuinely love what we do and it shows in every service we provide.
+            </p>
+          </div>
+          
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Professionalism</h3>
+            <p class="beauty-body-text text-sm">
+              Our team maintains the highest standards of professionalism, from technical expertise to client communication.
+            </p>
+          </div>
+          
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Innovation</h3>
+            <p class="beauty-body-text text-sm">
+              We stay current with the latest trends, techniques, and products to offer you the best in modern beauty services.
+            </p>
+          </div>
+          
+          <div class="beauty-card p-8 text-center">
+            <div class="w-16 h-16 bg-beauty-primary-100 text-beauty-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-3">Community</h3>
+            <p class="beauty-body-text text-sm">
+              We're proud to be part of this community, supporting local events and giving back whenever possible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Team -->
+  <section class="py-16 bg-white">
+    <div class="container-custom">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-beauty-900 mb-4">
+            Meet Our Team
+          </h2>
+          <p class="text-lg text-beauty-700 max-w-2xl mx-auto">
+            Our passionate team of licensed professionals brings years of experience and artistic vision to every service
+          </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Team Member 1 -->
+          <div class="beauty-card p-6 text-center">
+            <div class="w-24 h-24 bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-12 h-12 text-beauty-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-1">Sarah Martinez</h3>
+            <div class="text-beauty-primary-600 text-sm font-medium mb-3">Master Stylist & Owner</div>
+            <p class="beauty-body-text text-sm mb-4">
+              With 15+ years of experience, Sarah specializes in precision cuts, color correction, and bridal styling. She founded Bella Vista with a vision of personalized beauty.
+            </p>
+            <div class="flex justify-center space-x-2">
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Hair Color</span>
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Cutting</span>
+            </div>
+          </div>
+          
+          <!-- Team Member 2 -->
+          <div class="beauty-card p-6 text-center">
+            <div class="w-24 h-24 bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-12 h-12 text-beauty-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-1">Jessica Chen</h3>
+            <div class="text-beauty-primary-600 text-sm font-medium mb-3">Makeup Artist & Colorist</div>
+            <p class="beauty-body-text text-sm mb-4">
+              Jessica brings artistry to every look with her expertise in makeup application and advanced coloring techniques. She's our go-to for special events and photoshoots.
+            </p>
+            <div class="flex justify-center space-x-2">
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Makeup</span>
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Balayage</span>
+            </div>
+          </div>
+          
+          <!-- Team Member 3 -->
+          <div class="beauty-card p-6 text-center">
+            <div class="w-24 h-24 bg-gradient-to-br from-beauty-primary-100 to-beauty-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-12 h-12 text-beauty-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-beauty-900 mb-1">Maria Rodriguez</h3>
+            <div class="text-beauty-primary-600 text-sm font-medium mb-3">Senior Stylist</div>
+            <p class="beauty-body-text text-sm mb-4">
+              Maria excels in creative styling and hair treatments. Her warm personality and attention to detail make every client feel pampered and beautiful.
+            </p>
+            <div class="flex justify-center space-x-2">
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Styling</span>
+              <span class="px-2 py-1 bg-beauty-primary-100 text-beauty-primary-800 text-xs rounded-full">Treatments</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 bg-gradient-to-r from-beauty-primary-600 to-beauty-secondary-600 text-white">
+    <div class="container-custom">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Ready to Experience Bella Vista Beauty?
+        </h2>
+        <p class="text-lg mb-8 opacity-90">
+          Join thousands of satisfied clients who trust us with their beauty needs. 
+          Book your appointment today and discover the difference personalized care makes.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="/themes/beauty-salon/book-appointment" 
+            class="bg-white text-beauty-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-beauty-50 transition-colors inline-flex items-center justify-center"
+          >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Book Appointment
+          </a>
+          <a 
+            href="/themes/beauty-salon/contact" 
+            class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-beauty-primary-600 transition-all inline-flex items-center justify-center"
+          >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BeautyLayout>
